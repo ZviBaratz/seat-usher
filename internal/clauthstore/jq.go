@@ -38,6 +38,27 @@ func decodeSingleJSONValue(raw []byte) (any, error) {
 	return value, nil
 }
 
+// decodeEveryJSONValue decodes a file that may hold several JSON values one after another, as jq
+// reads its input. Text that is not JSON anywhere in the file loses every value: jq has printed its
+// answers for the values before it by then, and the picker discards them on jq's failure.
+func decodeEveryJSONValue(raw []byte) ([]any, error) {
+	raw = bytes.TrimPrefix(raw, utf8ByteOrderMark)
+	decoder := json.NewDecoder(bytes.NewReader(raw))
+	decoder.UseNumber()
+	var values []any
+	for {
+		var value any
+		err := decoder.Decode(&value)
+		if errors.Is(err, io.EOF) {
+			return values, nil
+		}
+		if err != nil {
+			return nil, errWholeReadingLost
+		}
+		values = append(values, value)
+	}
+}
+
 // jqField is jq's `.key`: the member of an object, null for a null input, and an error for anything
 // else.
 func jqField(value any, key string) (any, error) {

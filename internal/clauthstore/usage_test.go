@@ -163,6 +163,13 @@ func TestReadUsageRecognisesAPlanWithNoFiveHourLimit(t *testing.T) {
 			}
 		})
 	}
+	t.Run("a Max-shaped cache has no 5h figure and no 5h reset, never 0", func(t *testing.T) {
+		usage := readFixtureUsage(t, maxSeat)
+		if usage.FiveHourUtilization.IsMeasured() || usage.FiveHourResetsAt.IsMeasured() {
+			t.Errorf("a plan with no 5h limit reads a 5h figure (%+v) or a 5h reset (%+v), want both unknown",
+				usage.FiveHourUtilization, usage.FiveHourResetsAt)
+		}
+	})
 	t.Run("its 5h figure and reset are disregarded, never read as 0", func(t *testing.T) {
 		usage := readFixtureUsage(t, `{"no_five_hour_limit":true,"five_hour":{"utilization":99.0,"resets_at":"2099-01-01T00:00:00Z"},"fetched_at":1796300000000,"seven_day":{"utilization":40.0}}`)
 		if usage.FiveHourUtilization.IsMeasured() || usage.FiveHourResetsAt.IsMeasured() {

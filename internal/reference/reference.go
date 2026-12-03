@@ -68,6 +68,20 @@ func Dotfiles(t *testing.T) string {
 	return root
 }
 
+// Zsh returns the zsh to run, for a test that needs a shell and not the picker. It skips the calling
+// test when the side-by-side tests are off: one switch turns on everything that starts a shell.
+func Zsh(t *testing.T) string {
+	t.Helper()
+	if os.Getenv(DotfilesVariable) == "" {
+		t.Skipf("%s is not set: the tests that start a zsh are off", DotfilesVariable)
+	}
+	zsh, err := exec.LookPath("zsh")
+	if err != nil {
+		t.Skipf("zsh is not on PATH: %v", err)
+	}
+	return zsh
+}
+
 // Home is a throwaway HOME directory holding the files a picker reads.
 type Home struct {
 	// Dir is the directory itself.

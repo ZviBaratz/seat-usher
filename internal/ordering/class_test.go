@@ -8,9 +8,13 @@ import (
 
 	"github.com/ZviBaratz/seat-usher/internal/clauthstore"
 	"github.com/ZviBaratz/seat-usher/internal/judge"
+	"github.com/ZviBaratz/seat-usher/internal/reading"
 	"github.com/ZviBaratz/seat-usher/internal/reference"
 	"github.com/ZviBaratz/seat-usher/internal/tuning"
 )
+
+// unknownText is the picker's word for a figure it does not have.
+const unknownText = reading.UnknownText
 
 // knobsFrom reads the ranker's knobs from a fixed set of variables.
 func knobsFrom(variables map[string]string) tuning.Ranker {

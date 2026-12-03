@@ -151,13 +151,5 @@ func noSpendPhrase(spend clauthstore.SpendState) string {
 	return "no spend headroom"
 }
 
-// unknownText is the picker's word for a figure it does not have.
-const unknownText = "unknown"
-
 // utilizationText prints a utilization for a message.
-func utilizationText(utilization reading.Integer) string {
-	if !utilization.IsMeasured() {
-		return unknownText
-	}
-	return fmt.Sprintf("%d", utilization.Value)
-}
+func utilizationText(utilization reading.Integer) string { return utilization.Text() }

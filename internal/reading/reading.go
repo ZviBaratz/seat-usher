@@ -5,6 +5,8 @@
 // urgency, and a missing utilization read as 0 makes an unmeasured seat look like the emptiest one.
 package reading
 
+import "strconv"
+
 // Quality says how far a figure can be trusted.
 type Quality int
 
@@ -41,6 +43,22 @@ func (i Integer) IsMeasured() bool { return i.Quality == Measured }
 
 // IsCount reports whether the figure was read and written as plain digits.
 func (i Integer) IsCount() bool { return i.Quality == Measured && i.Unsigned }
+
+// UnknownText is the picker's word for a figure it does not have.
+const UnknownText = "unknown"
+
+// Text prints the figure as the picker holds it: its digits, or the word `unknown` for a figure
+// that was not read or no longer describes anything current. A negative zero keeps its sign, as the
+// reader that wrote it printed one.
+func (i Integer) Text() string {
+	if !i.IsMeasured() {
+		return UnknownText
+	}
+	if i.Value == 0 && !i.Unsigned {
+		return "-0"
+	}
+	return strconv.FormatInt(i.Value, 10)
+}
 
 // Text is a string figure with its quality.
 type Text struct {

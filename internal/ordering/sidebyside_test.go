@@ -608,14 +608,5 @@ func windowFieldsOf(verdict ModelWindowVerdict) []string {
 	}
 }
 
-// figureText prints a figure as the picker holds it: its digits, or the word `unknown`. A negative
-// zero keeps its sign, as jq prints one.
-func figureText(figure reading.Integer) string {
-	if !figure.IsMeasured() {
-		return unknownText
-	}
-	if figure.Value == 0 && !figure.Unsigned {
-		return "-0"
-	}
-	return strconv.FormatInt(figure.Value, 10)
-}
+// figureText prints a figure as the picker holds it.
+func figureText(figure reading.Integer) string { return figure.Text() }

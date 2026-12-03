@@ -29,24 +29,70 @@ for any second between the start and the end of the picker's run.
 
 The timestamp parser has its own run: about 3,400 strings, well-formed and not, through both parsers.
 
+**The pick, side by side.** 133 fixtures go through the picker's one entry point and through
+`policy.Pick`: 73 written by hand, one per path through the pick, and 60 drawn in a fixed
+pseudo-random order from the seat shapes, the table shapes and the seat states (quarantined,
+disabled, held by live and dead sessions). Each fixture is picked from six times: interactive and
+headless, with and without a model, and forced. Everything the picker publishes is compared:
+
+- the exit code, the seat, the state, the class and the reason;
+- the picked seat's figures, score, holders, load, spend and model window;
+- the spill and overflow flags, the least-bad seat and both quoted resets;
+- the machine's load, thread count and swap as the pick read them;
+- every warning and every skipped entry, in order;
+- the ranking row of every seat looked at, column by column, and the same for every exhausted seat;
+- the exhausted-pool report, line by line.
+
+A pick reads the clock several times in the picker and is handed one moment here, or two: the moment
+figures are measured from, and the moment a wait is turned back into a time of day. Each field is
+therefore compared on its own against every pair of moments the picker's run spanned.
+
+One more pick per fixture is made for real, and the ledger each implementation leaves is compared.
+
+The comparison itself is checked. A copy of the code with eight rules broken, one in each part of
+the pick, must fail the run, and each broken rule must show in the field it governs. A comparison
+that cannot fail proves nothing, so the check is repeated whenever the comparison changes.
+
+**The score** has its own run: a grid of about 13,600 points under nine settings of its weights, each
+scored by the picker's function and by this code.
+
+**The ledger lock** is tested across the two programs: a zsh holding the lock the way the picker takes
+it keeps this program out, and this program holding it keeps a zsh out.
+
 ## Where this code answers differently
 
-Six inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an accident
+Ten inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an accident
 of the shell, and reproducing it would mean reproducing the accident.
-`TestDocumentedDifferencesFromTheReferencePicker` pins every row from both sides, so this table cannot
-go stale without a test failing.
+`TestDocumentedDifferencesFromTheReferencePicker` and `TestDocumentedDifferencesInThePick` pin each of
+the first eight rows from both sides on at least one input, so those cannot go stale without a test
+failing. The last two depend on the machine the picker runs on, and are pinned from this side only.
 
 | Input | The picker | seat-usher |
 | --- | --- | --- |
 | A 5h utilization of 1e17 or more, which jq prints as `1e+20` | Keeps the text. It is not `unknown`, so the seat counts as measured; it is not digits, so no test compares it. The seat is `eligible`. | No reading: `unknown`. |
 | A weekly utilization of 1e17 or more | The weekly test has no digits guard, so the shell compares the text as a float: `exhausted:weekly window 1e+20% used`. | The figure is unreadable, and the seat is judged without it. |
 | A cache file holding two JSON values | jq prints two lines, and they are split as one row. The first value mostly wins. | The reading is lost: `unknown`. |
-| A cache holding a `nan` literal | jq accepts it and prints null: that one field is absent. | Go's decoder refuses the file. The reading is lost: `unknown`. |
-| A fraction in `CLAUDE_PICK_5H_EXHAUSTED`, `CLAUDE_PICK_WEEK_EXHAUSTED` or `CLAUDE_PICK_CACHE_MAX_AGE` | The shell compares in floating point. | The knob falls back to its default. |
-| An expression in one of those three knobs, such as `3+2` | The shell evaluates it. | The knob falls back to its default. |
+| One of clauth's JSON files holding a `nan` literal | jq accepts it as a number. In a usage cache that one field is absent; a status file or a live-session file reads as if the `nan` were not there. | Go's decoder refuses the file. A usage cache is lost: `unknown`. A status file names no last resort. A live-session file ends the count of holders there. |
+| A fraction in a numeric knob the picker does not validate | The shell computes in floating point: a comparison is a float comparison, and a score is printed as a float. | The knob falls back to its default. |
+| An expression in one of those knobs, such as `3+2` | The shell evaluates it. | The knob falls back to its default. |
+| Text the shell cannot evaluate in one of those knobs, such as `2x` | Each use fails in its own way. A comparison is false, so a threshold never applies. A score is empty. The tie-break chooses nobody, and the pick ends in "no usable account". A lock wait stops the shell with an error, and no pick comes back. | The knob falls back to its default. |
+| A ledger stamp that is not a whole number | The shell evaluates the text as arithmetic: a fraction is compared as one, and text it cannot evaluate never wins a tie. | The stamp reads as 0, which is "never picked". |
+| Seat names that the locale orders differently from their bytes, such as `a1` beside `a-10`, or mixed case | Sorted by the shell's locale. Under `en_US.UTF-8` that is `a1 A1 a-10`; under `C` it is `A1 a-10 a1`. | Always bytewise, the `C` order. |
+| A holder's pid with more digits than a process id has | The shell truncates the number and signals whatever id is left. | Not a pid: the holder is not counted, and its pidfile is pruned like any other that names no live process. |
 
-The picker already validates a fourth knob, `CLAUDE_PICK_WEEK_SPENT`, and falls back to the default
-when it is not a whole number. The last two rows apply that rule to the three it does not validate.
+The picker already validates one knob, `CLAUDE_PICK_WEEK_SPENT`, and falls back to the default when it
+is not a whole number. The three rows about knobs apply that rule to the knobs it does not
+validate: the two exhaustion thresholds, the cache's maximum age, the score's five weights, the tie
+band, the lock wait and the four machine thresholds.
+
+The order of names decides three things: which of two seats wins a tie that nothing else breaks, the
+order of the seats in a report, and the order clauth's live-session files are read in. Names of one
+shape, such as `work-0`, `work-1` and `home-0`, sort the same either way.
+
+Two more follow from the same cause and change no decision:
+
+- **Day and month names in a reset time** are the shell's locale's in the picker and English here.
+- **Dead pidfiles are pruned by a dry run** in both. It is today's behaviour, and it is kept.
 
 ## What is kept although it looks wrong
 
@@ -59,3 +105,18 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
 - **A day past the end of its month carries over.** `2099-02-31` is read as 3 March.
 - **A utilization that is present and not a number loses the whole reading** in the 5h block, and only
   itself in the weekly block. The picker's one jq program fails on the first and tolerates the second.
+- **A negative tie band chooses nobody.** `CLAUDE_PICK_RR_BAND=-1` puts even the best seat outside the
+  band. The pick then goes on to the exhausted seats and the last resort, and a refusal that follows
+  still carries the class of the tier it could not choose from.
+- **A negative lock wait has no end.** `CLAUDE_PICK_LOCK_WAIT=-1` waits for the ledger lock until its
+  holder lets go, because that is how the shell's lock reads a negative timeout. Zero is one try.
+- **A live-session file that is not JSON hides the files after it.** The picker reads every such
+  file in one jq run, in name order, and jq stops at the first text it cannot parse. The sessions
+  listed in the later files are not counted as holders.
+- **A missing profile list is a warning on every pick**, and because a machine refusal quotes the last
+  warning, it is then that warning the refusal quotes.
+- **The last warning is the machine refusal's reason**, whatever that warning is about.
+- **One fraction digit of load is read as hundredths.** A one-minute load of `1.5` is read as 1.05.
+  The kernel always writes two digits, so the picker never meets the case.
+- **A week exhausted only by the armed `CLAUDE_PICK_WEEK_EXHAUSTED` knob quotes a 5h reset.** The knob
+  is inert at its default, and the picker's record keeps this as a known choice.

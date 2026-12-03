@@ -22,7 +22,7 @@ rule change comes later as its own change. What exists today:
 | --- | --- |
 | Reading a seat's usage, login and state | done |
 | The ranker's verdict on one seat, for one model | done |
-| Scoring, pools, spill and the round-robin ledger | not started |
+| Scoring, pools, spill and the round-robin ledger | done |
 | The gate (admit or refuse a named seat) | not started |
 | The command line and its JSON | not started |
 

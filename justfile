@@ -2,7 +2,7 @@
 
 # The one pin for the only dev tool outside go.mod. staticcheck needs a newer
 # Go than this module's floor, so it is not a go.mod tool.
-staticcheck_version := "2026.2.1"
+staticcheck_version := "2026.2.2"
 
 # The most processes and threads the side-by-side run may hold at once, and how
 # long it may take. Sized from a measurement: see docs/development.md.

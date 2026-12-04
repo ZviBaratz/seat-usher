@@ -22,6 +22,28 @@ type Published struct {
 	Load reading.Integer
 }
 
+// GateFacts are the facts the gate decides on for the seat a pick ended on.
+//
+// They come from two places, as everything published does. The 5h figures, the reading's age, the
+// no-5h-limit flag and the week's utilization are the ranking row's, so that the gate judges the
+// reading the pick was made on. The week's reset, the spend, the fetch stamp and the model's windows
+// are read again for publishing. A last-resort seat that no pass looked at has no row, so it has no
+// 5h figure and no age, and the gate refuses it as unmeasured.
+func (p Published) GateFacts() judge.Facts {
+	facts := p.Facts
+	facts.FiveHour = judge.Window{}
+	facts.AgeSeconds = reading.Integer{}
+	facts.NoFiveHourLimit = false
+	facts.Week.Utilization = reading.Integer{}
+	if p.Row != nil {
+		facts.FiveHour = p.Row.Facts.FiveHour
+		facts.AgeSeconds = p.Row.Facts.AgeSeconds
+		facts.NoFiveHourLimit = p.Row.Facts.NoFiveHourLimit
+		facts.Week.Utilization = p.Row.Facts.Week.Utilization
+	}
+	return facts
+}
+
 // publish fills in the description of the seat picked, and warns when the pick will bill.
 func (p *picker) publish(profile string) {
 	outcome := p.outcome

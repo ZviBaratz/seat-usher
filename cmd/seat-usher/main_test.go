@@ -97,3 +97,26 @@ func TestTheBuiltProgramAnswersOnItsOwnStreamsAndExitCode(t *testing.T) {
 		t.Errorf("the journal's last line: program %v, elapsed_ms %v", entry["program"], entry["elapsed_ms"])
 	}
 }
+
+func TestTheStartDirectoryIsTheShellsRecordWhenItCanNoLongerBeRead(t *testing.T) {
+	const recordedDirectory, readDirectory = "/srv/removed", "/srv/work"
+	lookup := func(name string) (string, bool) {
+		if name == workingDirectoryVariable {
+			return recordedDirectory, true
+		}
+		return "", false
+	}
+	readable := func() (string, error) { return readDirectory, nil }
+	removed := func() (string, error) { return "", os.ErrNotExist }
+	noRecord := func(string) (string, bool) { return "", false }
+
+	if got := startDirectory(readable, lookup); got != readDirectory {
+		t.Errorf("a directory that can be read: got %q, want %q", got, readDirectory)
+	}
+	if got := startDirectory(removed, lookup); got != recordedDirectory {
+		t.Errorf("a directory that was removed: got %q, want the shell's record %q", got, recordedDirectory)
+	}
+	if got := startDirectory(removed, noRecord); got != "" {
+		t.Errorf("a directory that was removed, with no record of it: got %q, want none", got)
+	}
+}

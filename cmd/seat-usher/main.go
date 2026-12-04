@@ -10,12 +10,27 @@ import (
 	"github.com/ZviBaratz/seat-usher/internal/cli"
 )
 
+// workingDirectoryVariable is where a shell keeps the directory it is in for the programs it
+// starts.
+const workingDirectoryVariable = "PWD"
+
+// startDirectory is the directory the command was started in.
+//
+// A directory that has been removed since can no longer be read. The shell's own record of it is
+// then used, which is what the picker routes for: a pick with no `--dir` is routed for a
+// directory that does not exist, and where a pool table is given git says so by name.
+func startDirectory(readWorkingDirectory func() (string, error), lookup func(string) (string, bool)) string {
+	if directory, err := readWorkingDirectory(); err == nil {
+		return directory
+	}
+	recorded, _ := lookup(workingDirectoryVariable)
+	return recorded
+}
+
 // main runs the command once on this process's arguments, streams, environment and clock.
 func main() {
 	started := time.Now()
-	// A working directory that cannot be read is an empty one: a pick with no `--dir` is then
-	// routed for no directory, which matches no path route and falls to the table's default.
-	workingDirectory, _ := os.Getwd()
+	workingDirectory := startDirectory(os.Getwd, os.LookupEnv)
 	os.Exit(cli.Run(os.Args[1:], cli.System{
 		Stdin:            os.Stdin,
 		Stdout:           os.Stdout,

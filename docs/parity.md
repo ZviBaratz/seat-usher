@@ -174,20 +174,22 @@ Two more follow from the same cause and change no decision:
 
 ### In the command
 
-Five more are about the command itself. `TestDocumentedDifferencesInTheCommand` pins the first three
-from both sides. The last two depend on the shell's hash order and on a machine with no git, and are
-pinned from this side only.
+Five more are about the command itself. The first is checked by every comparison of a usage text,
+which adds the block to the picker's text before comparing the two. `TestDocumentedDifferencesInTheCommand`
+pins the next three from both sides. The last depends on the shell's hash order, and is pinned from
+this side only.
 
 | Input | The picker | seat-usher |
 | --- | --- | --- |
-| Any usage text: `--help`, or a command line at fault | The contract's usage text. | The same text, then a block that lists the three options this program adds. |
+| Any usage text: `--help`, or a command line at fault | The contract's usage text. | The same text, then a block that lists the options this program adds. |
 | `--est-minutes` written with 19 digits | The shell truncates the number, says so on standard error twice, computes with what is left, and refuses the lane by its projection (exit 2). | A usage fault (exit 64): a length that long cannot be computed with. |
 | `--est-minutes` written with 20 digits or more | A usage fault (exit 64), after the shell's own line about the truncation. | The same usage fault, without the shell's line. |
 | A `TZ` that carries a daylight-saving rule of its own, such as `EST5EDT,M3.2.0,M11.1.0` | The C library applies the rule to every time of day it prints. | Times of day are printed in UTC. A zone given by name, and a name with a fixed offset, print as in the picker. |
 | A pool table with two faults | Names whichever its hash order reaches first. | Names the first by tenant name. |
 
 A machine with no git at all is the sixth, and no caller can meet it where the picker runs: both
-refuse to pick a tenant (`git-error`), and each quotes its own message for the missing program.
+refuse to pick a tenant (`git-error`), and each quotes its own message for the missing program. It
+is pinned from this side only.
 
 ## What the command adds
 

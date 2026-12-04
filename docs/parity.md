@@ -82,6 +82,51 @@ scored by the picker's function and by this code.
 **The ledger lock** is tested across the two programs: a zsh holding the lock the way the picker takes
 it keeps this program out, and this program holding it keeps a zsh out.
 
+**Recorded answers.** 294 rows of the picker's table assert on the picker run as a command. Those
+rows are not ported one by one. The table itself was run once with a wrapper around the picker's
+command, and each of its 154 runs was kept whole in `testdata/reference/`: the fixture HOME, the
+arguments, the environment, the pool table, the second the clock stood at, and the answer. The replay
+(`TestRecordedAnswersOfTheReferencePicker`) lays each record out, runs this command on it with the
+clock at the recorded second, and compares the exit code, both streams and the ledger left behind,
+byte for byte. A row of the table is a function of those, so a record that replays pins every row
+that asserted on its run, and each record lists them. That is 288 of the rows, on 151 records. The
+other six rows assert on three runs this command answers differently on purpose, listed under "Rows
+with nothing to port": there the replay requires a difference and pins this command's own answer.
+A test holds the two counts, 154 runs and 294 rows, so that a record cannot go missing unnoticed.
+
+The replay sees what a record holds and no more. It compares one file after the run, the ledger, so
+a run that left something else behind would pass. Only one recorded run is a real pick: the table's
+other runs are previews, pins and refusals, so the ledger after a pick that follows another, after a
+pinned pick and after a pick the gate refuses is compared with the live picker instead, below. No
+record has a pool table that routes, a live session, or a machine that is measured and healthy:
+those are pinned below the command, by the ported rows and the side-by-side runs of each part.
+
+The replay needs neither the picker nor zsh, so it runs everywhere. A record names nothing of the
+machine it was made on: its paths are placeholders, its seats are the table's made-up ones, and
+recording stops unless every row of the table passes. The records were made twice, a few minutes
+apart, and both sets replay with no difference.
+
+**The command, side by side.** What no row of the table reaches is compared with the live picker
+instead, each side on its own copy of one fixture, on the whole of both streams:
+
+- 37 command lines the parser refuses or answers without a pick;
+- 42 picks, on both streams and on the ledger each leaves: lanes of other lengths than the default,
+  a builder that fails or prints nothing, a real pick the gate refuses, a pinned real pick, a pool
+  that is used up, and pool tables that route by path and by a repository's owner or cannot be used;
+- the 13 of those picks that have a pool table, run again the way a wrapper in the picker's own
+  shell would run them: the picker's resolver names the tenant, the pool table carries its answer,
+  and this command picks on it without asking git;
+- the verdict on one named seat, for 13 seats, against the picker's own one-seat verdict, its test
+  for a registered seat and the wall it names;
+- the tenant resolver over 7 tables and 15 directories, with every reason it gives;
+- the owner parser over 34 remote URLs in every form git accepts and every way one can be wrong;
+- the JSON writer over 43 strings that need escaping or are not UTF-8, against jq itself.
+
+**The credential canary.** A string shaped like a credential is planted in every seat's credential
+file and in every other file of the seats' store, and the command is run every way it answers. The
+string may appear on neither stream and in no journal line. The table's own canary rows are among the
+records, and the replay searches the journal each of them leaves too.
+
 ## Where this code answers differently
 
 Eleven inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an
@@ -119,6 +164,56 @@ Two more follow from the same cause and change no decision:
 - **Day and month names in a reset time** are the shell's locale's in the picker and English here.
 - **Dead pidfiles are pruned by a dry run** in both. It is today's behaviour, and it is kept.
 
+### In the command
+
+Five more are about the command itself. `TestDocumentedDifferencesInTheCommand` pins the first three
+from both sides. The last two depend on the shell's hash order and on a machine with no git, and are
+pinned from this side only.
+
+| Input | The picker | seat-usher |
+| --- | --- | --- |
+| Any usage text: `--help`, or a command line at fault | The contract's usage text. | The same text, then a block that lists the three options this program adds. |
+| `--est-minutes` written with 19 digits | The shell truncates the number, says so on standard error twice, computes with what is left, and refuses the lane by its projection (exit 2). | A usage fault (exit 64): a length that long cannot be computed with. |
+| `--est-minutes` written with 20 digits or more | A usage fault (exit 64), after the shell's own line about the truncation. | The same usage fault, without the shell's line. |
+| A `TZ` that carries a daylight-saving rule of its own, such as `EST5EDT,M3.2.0,M11.1.0` | The C library applies the rule to every time of day it prints. | Times of day are printed in UTC. A zone given by name, and a name with a fixed offset, print as in the picker. |
+| A pool table with two faults | Names whichever its hash order reaches first. | Names the first by tenant name. |
+
+A machine with no git at all is the sixth, and no caller can meet it where the picker runs: both
+refuse to pick a tenant (`git-error`), and each quotes its own message for the missing program.
+
+## What the command adds
+
+None of these changes an answer the picker gives. Each is something the picker has no word for.
+
+- **`--program NAME`** is the name the messages and the report are printed under. A caller that keeps
+  the picker's contract passes the picker's name.
+- **`--pool-table FILE`** reads the pool table as one JSON document, from a file or from standard
+  input. The picker sources a zsh file instead. A document that cannot be read, or is not the
+  document, is an unusable table (exit 4): never "every seat".
+- **`--account-dir-builder COMMAND`** names the builder of a seat's account directory. The picker
+  finds its own beside itself.
+- **`--no-account-dir`** makes a real pick and builds no directory: the ledger is written exactly as
+  a plain pick writes it, `config_dir` is null, and there is no warning about it. It is for a caller
+  that builds its own. The picker's command can only do both or, with `--dry-run`, neither. A builder
+  named beside it is not run, so a wrapper may name one always.
+- **`--verdict SEAT [--model M]`** makes no pick. It prints one JSON object with the ranker's verdict
+  on that seat as it stands: `verdict` is the text the picker's own one-seat verdict prints,
+  `eligible` or `<class>:<why>`; `class` and `why` are its two parts; `wall` names the limit an
+  exhausted seat is behind (`5h`, `week`, `model`), as a pick's report names it; `registered` says
+  whether clauth keeps a directory under the name; and the reading the verdict rests on follows.
+  It exits 0 whatever the verdict. It reads no pool table, ranks nothing, measures no machine load
+  and writes neither the ledger nor the journal. An option that would shape a pick is a usage fault
+  beside it, and so is a name that could not be a seat's. It is for the caller that puts a resumed
+  session back on the seat it ran on.
+- **`resolution` in the pool table** is the caller's own answer to "which tenant": `{"tenant",
+  "state", "why"}`. It is taken as it is, a refusal included, and the directory is then not resolved
+  here and git is not asked. It is for a caller that shares its resolver with other tools and must
+  say what they say. `--tenant` still comes first.
+- **The journal.** Every run that reaches a pick, a preview included, adds one line of JSON to a file
+  under the caller's state directory: what was asked, the answer as the JSON object states it, and
+  how long the run took. It goes to neither stream, a journal that cannot be written changes no
+  answer, and `SEAT_USHER_JOURNAL=` turns it off.
+
 ## Rows with nothing to port
 
 Seven rows of the picker's gate section test a failed decode of the per-model windows: the picker
@@ -126,6 +221,16 @@ passes them between two of its functions as base64, and a jq that fails the deco
 lane rather than lose a wall. This code reads the windows once, as values, and has no such layer. A
 malformed window is covered where it can still happen, in the reader: one bad element is one window,
 and never hides the ones listed after it.
+
+Three recorded runs of the command test the same layer, with a stand-in jq that fails the decode.
+Six rows of the table assert on them. The replay lists the three (`zshOnlyRecords`), requires each to
+have been run on the stand-in and to differ from this command's answer, so that the list cannot hide
+a record that has come to agree, and pins what this command answers on the same seats instead: it
+reads the windows the picker could not decode, so it admits the healthy seat and the seat that bills
+past its spent windows, and refuses the seat behind its aggregate week as the picker does.
+
+One row of the table reads the picker's source: it counts the places the command loads a file of
+shell functions it must not depend on. It asserts on no run, and this program has no such file.
 
 ## What is kept although it looks wrong
 
@@ -162,3 +267,17 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
   reported in the answer as it was written.
 - **The gate's reasons print a year without padding.** A reset in year 1 reads `1-01-01T00:00:00Z`,
   as the C library prints it. clauth writes no such instant.
+- **A pick the gate refuses has still taken its turn in the ledger.** The pick is made first and the
+  gate is asked about the seat it ended on, so the next pick sees a turn no session used. A pinned
+  pick ranks nothing and takes no turn.
+- **A pinned seat with no credential prints one line and nothing else.** With `--json` too: the run
+  ends before there is an answer to print, and exits 5.
+- **`--help` ends the reading.** Whatever follows it on the command line is not looked at, a fault
+  included.
+- **An account directory that could not be built is a warning, and only where warnings are
+  printed.** The pick still succeeds, and a caller that asked for the bare name is told nothing.
+- **git is asked about the directory whenever there is a pool table**, even one with no route by
+  owner. A directory that does not exist is therefore a refusal (`git-error`, exit 4) and not the
+  table's default.
+- **A GitHub remote that matches no route keeps the directory out of the path table.** Such a
+  directory gets the default tenant even under a path route: its remote has already answered.

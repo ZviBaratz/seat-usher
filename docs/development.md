@@ -57,10 +57,70 @@ part of the pick, and every one of them showed. The gate's comparisons were chec
 rules broken one at a time, each in a copy of its own: breaking them together hides one rule behind
 another, because a refusal ends the gate's tests where it happens.
 
+The command's tests were checked the same way on 2026-12-04, with 45 rules broken one at a time: in
+the flags, the exit codes, the JSON and its formatting, `--explain`, the pin, the builder, the tenant
+resolver and the owner parser. 44 copies failed. The 45th builds an account directory after a
+refusal, and changes nothing: a refusal has already cleared the seat there is to build for. The
+replay of the recorded answers alone, which is all a machine without the picker has, failed 30 of the
+45; the unit tests failed the other 14, so none of the 44 needs the picker to be caught. The resolver
+and the owner parser are not reached by any record, because no row of the picker's table routes a
+directory; they are pinned by their unit tests and, where the picker is at hand, by the side-by-side
+run.
+
+## The recorded answers
+
+```sh
+just record /path/to/dotfiles
+```
+
+This replaces `testdata/reference/`, the picker's recorded answers that the replay in
+[parity.md](parity.md) runs on. Record again when the picker's table gains or changes a command-level
+row. It needs what the side-by-side run needs, and the picker's table at `scripts/test-claude-pick.sh`.
+
+The recorder copies the picker and its table into a temporary directory and puts a wrapper where the
+table expects the picker's command. The table then runs as it always does, from an empty environment
+and a made-up HOME, and the wrapper keeps each run: the fixture HOME before the run, the arguments,
+the environment, the pool table as the picker read it, the second the clock stood at, both streams,
+the exit code and the ledger afterwards. A run is started at the top of a second and is thrown away,
+with the whole recording, if the clock moved during it: a record must be the answer for one moment.
+
+Three things keep a record from being wrong or private:
+
+- Nothing is written unless every row of the table passed under the wrapper. A wrapper that changed
+  an answer would fail a row.
+- A row is attached to the last run of the command before it, and a run that no row asserts on
+  stops the recording. The attachment reads the table as it is written today: a row counts as
+  command-level when it names the variables the table keeps a run's answer in. A table that came to
+  assert through a saved copy of an answer, or through a new helper, would need the recorder taught
+  about it, and the replay holds the number of runs and rows so that such a change shows.
+- Every path of the recording machine is replaced by a placeholder, the environment is kept by an
+  allow-list, and a record that still names the recording user's home, the temporary directory or one
+  of the table's canary strings stops the recording.
+
+The table takes about 80 seconds. It runs under the same ceiling as the side-by-side run, for the
+same reason.
+
+## The journal
+
+Every run that reaches a pick adds one line to `$SEAT_USHER_JOURNAL`, or by default to
+`seat-usher/journal.jsonl` under `$XDG_STATE_HOME` (`~/.local/state`). A line is one JSON object: `at`
+(epoch seconds), `program`, `request` (the directory, the pins, the lane and the switches),
+`exit_code`, `elapsed_ms`, `fault` (why a run ended before a pick, such as a pinned seat with no
+credential) and `answer`, which is the object `--json` prints, key for key. A verdict on one seat
+(`--verdict`) picks nothing and writes no line.
+
+The file is readable by its owner only, because it names the directories a person works in. Past
+4 MiB it is renamed to `journal.jsonl.1`, replacing the one before it, and a new file is started.
+Setting `SEAT_USHER_JOURNAL` to nothing turns the journal off. A journal that cannot be written is
+skipped without a word: it is a record of answers and never part of one.
+
 ## Layout
 
 | Package | Job |
 | --- | --- |
+| `cmd/seat-usher` | The program: one run of the command on the process's arguments, streams, environment and clock. |
+| `internal/cli` | The command line: the flags, the exit codes, and the order a run reads, decides, prints and journals in. |
+| `internal/report` | What a run prints: the JSON object as jq would write it, `--explain`, the refusal line, the journal line. |
 | `internal/reading` | A figure and how far it can be trusted: measured, absent, unreadable or stale. |
 | `internal/instant` | The picker's timestamp parser. |
 | `internal/clauthstore` | Reads clauth's files: the usage cache, the login state, the quarantine list. |
@@ -71,9 +131,9 @@ another, because a refusal ends the gate's tests where it happens.
 | `internal/holders` | Counts the live sessions on a seat, from this layer's pidfiles and clauth's live sessions. |
 | `internal/ledger` | The round-robin ledger and its lock, both shared with shells that still run the zsh picker. |
 | `internal/machine` | Reads the machine's load and swap, and says when a new session would thrash. |
-| `internal/tenants` | The pool table: which seats a tenant may use, spill onto and borrow. |
+| `internal/tenants` | The pool table: which seats a tenant may use, spill onto and borrow, and which tenant a directory belongs to, by its remotes' owners, its place and the default. |
 | `internal/policy` | The pick: pool, spill and overflow, tiers, the tie-break, least-bad, the refusals, the last resort. |
-| `internal/reference` | Test support: fixture seats, and running the zsh picker beside this code. |
+| `internal/reference` | Test support: fixture seats and repositories, running the zsh picker beside this code, and recording and replaying its command's answers. |
 | `internal/locktest` | Test support: holding the ledger lock from a second process. |
 
 Two postures read the same facts. The ranker (`ordering`) is tolerant: it believes an older reading and

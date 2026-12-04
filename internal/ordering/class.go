@@ -87,14 +87,17 @@ func Classify(facts judge.Facts, knobs tuning.Ranker) Verdict {
 		return Verdict{ClassExhausted, fmt.Sprintf("5h window %d%% used", facts.FiveHour.Utilization.Value)}
 	}
 	week := facts.Week.Utilization
+	// The figure is printed as it was read, as the picker prints it: a week of `-0.0` is `-0`.
+	weekText := week.Text()
 	if week.IsMeasured() && week.Value >= knobs.WeekExhaustedPercent {
-		return Verdict{ClassExhausted, fmt.Sprintf("weekly window %d%% used", week.Value)}
+		return Verdict{ClassExhausted, fmt.Sprintf("weekly window %s%% used", weekText)}
 	}
 	// The spend wall. A spent week is not a wall while spend headroom lasts: the seat bills and
 	// keeps working. Once headroom is gone it blocks, and a seat with no spend limit configured (a
 	// Max seat) has nothing to bill past the window with.
 	if IsBehindWeekWall(facts, knobs) {
-		return Verdict{ClassExhausted, fmt.Sprintf("weekly window %d%% used and %s", week.Value, noSpendPhrase(facts.Spend))}
+		noSpend := noSpendPhrase(facts.Spend)
+		return Verdict{ClassExhausted, fmt.Sprintf("weekly window %s%% used and %s", weekText, noSpend)}
 	}
 
 	// The session model's own window, when the caller names a model. Only a wall excludes;

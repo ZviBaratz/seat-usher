@@ -179,6 +179,9 @@ func tableSeats(now int64) []sideBySideSeat {
 		list.add(fmt.Sprintf(`{"no_five_hour_limit":%s,"fetched_at":%d,"seven_day":%s,%s}`,
 			flag, stampNow, reference.Window(now, "40.0", weekAhead), offSpend))
 	}
+	// A week of negative zero. It is here, among the seats the settings are run over, for the
+	// setting that puts the weekly threshold at 0: the reason then prints the figure as it was read.
+	list.add(`{"five_hour":{"utilization":5.0},"seven_day":{"utilization":-0.0}}`)
 	seats := list.seats
 	seats = append(seats, sideBySideSeat{profile: quarantinedProfile, usageCache: `{"five_hour":{"utilization":0.0}}`})
 	return seats
@@ -341,6 +344,7 @@ var sideBySideKnobs = []knobSetting{
 	{tuning.FiveHourExhaustedVariable: "oops"},
 	{tuning.FiveHourExhaustedVariable: " 30 "},
 	{tuning.FiveHourExhaustedVariable: " "},
+	{tuning.WeekExhaustedVariable: "0"},
 	{tuning.WeekExhaustedVariable: "100"},
 	{tuning.WeekExhaustedVariable: "-5"},
 	{tuning.WeekExhaustedVariable: "+40", tuning.WeekSpentVariable: "40", tuning.CacheMaxAgeVariable: "100000"},

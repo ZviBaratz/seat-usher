@@ -134,6 +134,9 @@ type Outcome struct {
 	Reason string
 
 	Tenant tenants.Resolution
+	// Pool is the seats the pick could consider, pass by pass, as the pool table names them. It is
+	// empty for a pick that got no further than an unusable table.
+	Pool tenants.Members
 	// IsOverflow and IsSpilled say which pass beyond the pool was taken.
 	IsOverflow bool
 	IsSpilled  bool
@@ -156,7 +159,8 @@ type Outcome struct {
 
 	// Picked describes the seat that was picked, for the caller's output.
 	Picked Published
-	// Report is the exhausted-pool report, line by line, for standard error.
+	// Report is what the pick itself says on standard error, line by line: the exhausted-pool
+	// report, or the notice that a pinned seat is spent or excluded.
 	Report []string
 }
 
@@ -222,6 +226,7 @@ func (p *picker) run() {
 		return
 	}
 	p.members = members
+	outcome.Pool = members
 
 	p.quarantine = p.environment.Store.ReadQuarantine()
 	if !p.quarantine.Asked {

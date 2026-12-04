@@ -125,6 +125,10 @@ const (
 // jqNumberText prints a number the way jq prints one: the shortest digits that read back as the
 // same float, in fixed-point form unless the number is very small or very large.
 func jqNumberText(value float64) string {
+	// jq holds a number past the largest double at the largest double.
+	if math.IsInf(value, 0) {
+		value = math.Copysign(math.MaxFloat64, value)
+	}
 	if value == 0 {
 		if math.Signbit(value) {
 			return "-0"

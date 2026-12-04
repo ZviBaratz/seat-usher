@@ -90,6 +90,30 @@ func TestARefusedSeatGetsNoAccountDirectory(t *testing.T) {
 	}
 }
 
+func TestAPinnedPickTakesNoTurnInTheLedger(t *testing.T) {
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	if answer := scene.run("--profile", "a1", "--json"); answer.exitCode != 0 {
+		t.Fatalf("a pinned pick ended with exit %d: %s", answer.exitCode, answer.stderr)
+	}
+	if ledger, hasLedger := ledgerIn(t, scene.home); hasLedger {
+		t.Errorf("a pinned pick wrote the ledger: %q; a pin ranks nothing, so it takes no turn", ledger)
+	}
+}
+
+func TestAPickTheGateRefusesHasTakenItsTurnInTheLedger(t *testing.T) {
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	answer := scene.run("--json", "--gate", "--model", sideModel, "--effort", sideEffort, "--est-minutes", "600")
+	if answer.exitCode != 2 {
+		t.Fatalf("got exit %d; want the gate's refusal of a lane of ten hours", answer.exitCode)
+	}
+	ledger, hasLedger := ledgerIn(t, scene.home)
+	if !hasLedger || !strings.Contains(ledger, "a1") {
+		t.Errorf("the ledger is %q (written: %v); the pick was made before the gate was asked, and it took its turn", ledger, hasLedger)
+	}
+}
+
 func TestTheLanesLengthReachesTheGate(t *testing.T) {
 	projections := map[string]any{}
 	for _, minutes := range []string{"30", "60", "240"} {

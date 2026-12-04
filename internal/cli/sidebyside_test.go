@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/ZviBaratz/seat-usher/internal/reference"
+	"github.com/ZviBaratz/seat-usher/internal/tenants"
 )
 
 // Seats of the comparison's fixture.
@@ -93,6 +94,9 @@ type sideCase struct {
 	// hasNoSeats leaves the fixture without a seat, and hasOnlyASpentSeat gives it one seat whose
 	// 5h window is used up.
 	hasNoSeats, hasOnlyASpentSeat bool
+	// resolve, when set, gives the `resolution` seat-usher's pool table carries for its fixture:
+	// the case is then run as a caller that resolves the tenant itself, and git must not be asked.
+	resolve func(home *reference.Home) string
 }
 
 // usageFaultCases are command lines the parser refuses or answers without a pick.
@@ -140,6 +144,16 @@ func pickCases() []sideCase {
 		{what: "a pick with no builder, by name", arguments: nil},
 		{what: "a pick with no builder, explained", arguments: []string{"--explain"}},
 		{what: "a strict pick whose builder builds", arguments: []string{"--strict", "--json"}, builder: sideBuilderThatBuilds},
+		{
+			what:      "a pick the gate refuses, with a builder at hand",
+			arguments: []string{"--json", "--gate", "--model", sideModel, "--effort", sideEffort, "--est-minutes", "600"},
+			builder:   sideBuilderThatBuilds,
+		},
+		{
+			what:      "a pinned pick the gate admits, with a builder at hand",
+			arguments: []string{"--profile", sideFreshSeat, "--json", "--gate", "--model", sideModel, "--effort", sideEffort, "--est-minutes", "5"},
+			builder:   sideBuilderThatBuilds,
+		},
 		{what: "a lane of one minute", arguments: gatedLane("1")},
 		{what: "a lane of 45 minutes", arguments: gatedLane("45")},
 		{what: "a lane of ten hours", arguments: gatedLane("600")},
@@ -253,6 +267,10 @@ func compareCommands(t *testing.T, dotfiles string, run sideCase) {
 		if gotStderr := tokenized(got.stderr, ownHome); gotStderr != wantStderr {
 			t.Errorf("standard error:\n--- seat-usher\n%s\n--- the reference picker\n%s", gotStderr, wantStderr)
 		}
+		// A real pick takes its turn in the ledger, and both sides ran in one second.
+		if gotLedger, wantLedger := ledgerText(t, ownHome), ledgerText(t, referenceHome); gotLedger != wantLedger {
+			t.Errorf("the ledger after the run:\n--- seat-usher\n%s\n--- the reference picker\n%s", gotLedger, wantLedger)
+		}
 		return
 	}
 	t.Fatalf("no run of the reference picker fitted inside one second in %d tries", sideClockAttempts)
@@ -291,6 +309,31 @@ func sideHome(t *testing.T, run sideCase, now int64) *reference.Home {
 		home.SetCacheAge(t, profile, now, sideCacheAgeSeconds)
 	}
 	return home
+}
+
+// noLedger stands for a fixture whose runs left no ledger.
+const noLedger = "(no ledger)"
+
+// ledgerIn reads the round-robin ledger the runs on a fixture left, and whether there is one.
+func ledgerIn(t *testing.T, home *reference.Home) (string, bool) {
+	t.Helper()
+	content, err := os.ReadFile(filepath.Join(home.AccountRoot(), ledgerName))
+	if os.IsNotExist(err) {
+		return "", false
+	}
+	if err != nil {
+		t.Fatalf("reading the ledger: %v", err)
+	}
+	return string(content), true
+}
+
+// ledgerText is a fixture's ledger for a comparison: its content, or a word for none.
+func ledgerText(t *testing.T, home *reference.Home) string {
+	t.Helper()
+	if content, hasLedger := ledgerIn(t, home); hasLedger {
+		return content
+	}
+	return noLedger
 }
 
 // filledArguments is a case's arguments with the fixture HOME in place of its token.
@@ -339,6 +382,14 @@ func runOwnCommand(t *testing.T, run sideCase, home *reference.Home, now int64) 
 	if document != "" {
 		arguments = append(arguments, "--pool-table", standardInput)
 	}
+	var git tenants.GitRunner
+	if run.resolve != nil {
+		document = strings.TrimSuffix(document, "}") + `,"resolution":` + run.resolve(home) + "}"
+		git = func(directory string, _ ...string) (string, int) {
+			t.Errorf("git was asked about %s, although the caller had resolved the tenant", directory)
+			return "", 1
+		}
+	}
 	if run.builder != "" {
 		arguments = append(arguments, "--account-dir-builder", filepath.Join(home.Dir, sideBuilderPath))
 	}
@@ -358,6 +409,7 @@ func runOwnCommand(t *testing.T, run sideCase, home *reference.Home, now int64) 
 		Now:              func() int64 { return now },
 		WorkingDirectory: home.Dir,
 		Program:          "seat-usher",
+		Git:              git,
 	})
 	return ownAnswer{
 		exitCode: exitCode,

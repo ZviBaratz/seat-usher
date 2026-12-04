@@ -2,6 +2,7 @@ package cli
 
 import (
 	"bytes"
+	"encoding/json"
 	"errors"
 	"io/fs"
 	"os"
@@ -23,14 +24,39 @@ const referenceProgram = "claude-pick"
 // ledgerName is the round-robin ledger's file under the account directories.
 const ledgerName = ".pick-ledger"
 
-// zshOnlyRecords are the recorded runs seat-usher answers differently on purpose, each with why.
+// What the records held when they were last made. A recording that changes either number is a
+// change to what the replay pins, and is made on purpose: with the picker's table, and here.
+const (
+	recordedRunCount = 154
+	recordedRowCount = 294
+)
+
+// zshOnlyAnswer is why a recorded run is answered differently on purpose, and what seat-usher
+// answers to it instead.
+type zshOnlyAnswer struct {
+	why string
+	// wantExitCode and wantState are seat-usher's own answer on the record's fixture, pinned so
+	// that "differs from the picker" is not the only thing asserted about these runs.
+	wantExitCode int
+	wantState    string
+}
+
+// decodeFails is why the three runs below differ.
+const decodeFails = "the stand-in jq fails the decode of the per-model windows"
+
+// zshOnlyRecords are the recorded runs seat-usher answers differently on purpose.
+//
 // All of them test a layer that exists only between two of the picker's shell functions: the
 // windows are handed from one to the other encoded, and the run's jq is a stand-in that fails the
-// decode. seat-usher has no such layer, so it reads the windows the fixture holds.
-var zshOnlyRecords = map[string]string{
-	"108-gw_decode_fails":          "the stand-in jq fails the decode of the per-model windows",
-	"110-gw_decode_fails_agg_wall": "the stand-in jq fails the decode of the per-model windows",
-	"111-gw_decode_fails_agg_room": "the stand-in jq fails the decode of the per-model windows",
+// decode. seat-usher has no such layer, so it reads the windows the fixture holds, and answers on
+// them. Only a run whose jq was the stand-in may be listed.
+var zshOnlyRecords = map[string]zshOnlyAnswer{
+	// A healthy seat: the lane is admitted on the windows the picker could not decode.
+	"108-gw_decode_fails": {decodeFails, 0, "picked"},
+	// The aggregate week is a wall on both sides. The picker's answer has no window for the model.
+	"110-gw_decode_fails_agg_wall": {decodeFails, 2, "gate-spend-wall"},
+	// The model's window and the week are both spent, and the seat bills past them: admitted.
+	"111-gw_decode_fails_agg_room": {decodeFails, 0, "picked"},
 }
 
 // TestRecordedAnswersOfTheReferencePicker replays every recorded run of the reference picker's
@@ -48,11 +74,19 @@ func TestRecordedAnswersOfTheReferencePicker(t *testing.T) {
 		t.Run(record.Name, func(t *testing.T) {
 			answer := replayOf(t, record)
 			differences := answer.differencesFrom(record)
-			why, isZshOnly := zshOnlyRecords[record.Name]
+			own, isZshOnly := zshOnlyRecords[record.Name]
 			switch {
+			case isZshOnly && !record.UsesJQShim:
+				t.Errorf("this run is listed as answered differently on purpose, and its jq was the real one: only a run on the stand-in may be listed")
 			case isZshOnly && len(differences) == 0:
-				t.Errorf("this run is listed as answered differently on purpose (%s), and it is answered the same: take it off the list", why)
-			case !isZshOnly && len(differences) > 0:
+				t.Errorf("this run is listed as answered differently on purpose (%s), and it is answered the same: take it off the list", own.why)
+			case isZshOnly:
+				state, _ := decodedText(t, answer.stdout)["state"].(string)
+				if answer.exitCode != own.wantExitCode || state != own.wantState {
+					t.Errorf("seat-usher answers exit %d and state %q on this fixture; want exit %d and %q",
+						answer.exitCode, state, own.wantExitCode, own.wantState)
+				}
+			case len(differences) > 0:
 				t.Errorf("seat-usher %s\n%s\nrows of the table that assert on this run: %s",
 					strings.Join(answer.arguments, " "), strings.Join(differences, "\n"), rowsOf(record))
 			}
@@ -72,6 +106,33 @@ func TestEveryZshOnlyRecordExists(t *testing.T) {
 			t.Errorf("the record %s is listed as answered differently on purpose, and there is no such record", name)
 		}
 	}
+}
+
+// TestTheRecordsHoldEveryCommandLevelRow fails when a record or a row has gone missing: a replay
+// of fewer records passes as easily as a replay of all of them.
+func TestTheRecordsHoldEveryCommandLevelRow(t *testing.T) {
+	records := reference.LoadRecords(t, recordsDirectory)
+	rowCount := 0
+	for _, record := range records {
+		if len(record.Rows) == 0 {
+			t.Errorf("no row of the table asserts on the record %s", record.Name)
+		}
+		rowCount += len(record.Rows)
+	}
+	if len(records) != recordedRunCount || rowCount != recordedRowCount {
+		t.Errorf("%d records list %d rows; the recording held %d runs and %d rows",
+			len(records), rowCount, recordedRunCount, recordedRowCount)
+	}
+}
+
+// decodedText reads a JSON object out of a stream.
+func decodedText(t *testing.T, stream string) map[string]any {
+	t.Helper()
+	var object map[string]any
+	if err := json.Unmarshal([]byte(stream), &object); err != nil {
+		t.Fatalf("the answer is not JSON: %v\n%s", err, stream)
+	}
+	return object
 }
 
 // replayedAnswer is what seat-usher answered to one record, with the record's own answer as this

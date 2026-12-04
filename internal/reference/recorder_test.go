@@ -112,6 +112,11 @@ func TestRecordTheCommandCases(t *testing.T) {
 			t.Fatalf("turning %s into a record: %v", filepath.Base(caseDirectory), err)
 		}
 		record.Rows = rowsByCase[index+1]
+		if len(record.Rows) == 0 {
+			// A run no row asserts on pins nothing, and most likely means a row went to the
+			// wrong run.
+			t.Fatalf("no row of the table asserts on the run %s; nothing was written", record.Name)
+		}
 		records = append(records, record)
 	}
 	writeRecords(t, into, records, work)

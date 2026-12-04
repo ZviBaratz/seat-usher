@@ -137,7 +137,7 @@ took the picker 56 ms and 112 ms, and this command 2.9 ms and 3.0 ms.
 
 ## Where this code answers differently
 
-Eleven inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an
+Twelve inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an
 accident of the shell, and reproducing it would mean reproducing the accident.
 `TestDocumentedDifferencesFromTheReferencePicker`, `TestDocumentedDifferencesInThePick` and
 `TestDocumentedDifferencesInTheGate` pin each row but two from both sides on at least one input, so
@@ -153,6 +153,7 @@ the machine the picker runs on, and are pinned from this side only.
 | A fraction in a numeric knob the picker does not validate | The shell computes in floating point: a comparison is a float comparison, and a score is printed as a float. | The knob falls back to its default. |
 | An expression in one of those knobs, such as `3+2` | The shell evaluates it. | The knob falls back to its default. |
 | Text the shell cannot evaluate in one of those knobs, such as `2x` | Each use fails in its own way. A comparison is false, so a threshold never applies. A score is empty. The tie-break chooses nobody, and the pick ends in "no usable account". A lock wait stops the shell with an error, and no pick comes back. | The knob falls back to its default. |
+| A word in one of those knobs that names a variable the picker's shell has set, such as `UID` | The shell reads the variable: the knob is the user's id. | 0, as for any other bare word. |
 | A ledger stamp that is not a whole number | The shell evaluates the text as arithmetic: a fraction is compared as one, and text it cannot evaluate never wins a tie. | The stamp reads as 0, which is "never picked". |
 | Seat names that the locale orders differently from their bytes, such as `a1` beside `a-10`, or mixed case | Sorted by the shell's locale. Under `en_US.UTF-8` that is `a1 A1 a-10`; under `C` it is `A1 a-10 a1`. | Always bytewise, the `C` order. |
 | A whole-number knob written with 19 digits or more | The shell truncates the number, says so on standard error, and computes with what is left. Twenty digits are a huge number: a threshold that never applies, a cap that admits every lane. Thirty overflow to below zero: a threshold that always applies, a cap that refuses every lane as a projection past it. | Not a number. The ranker's knob falls back to its default. The gate refuses as `gate-misconfigured`, naming the variable and the value, as it does for every setting it cannot use. |
@@ -248,6 +249,7 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
 
 - **A bare word in an unvalidated knob is 0.** `CLAUDE_PICK_5H_EXHAUSTED=oops` makes every measured
   seat exhausted, because the shell reads the word as the name of an unset variable.
+- **A knob of blanks only is 0 too.** The shell reads ` ` as it reads a word that names nothing.
 - **A malformed zone still yields an instant.** `2099-01-01T00:00:00+1:30` is not RFC 3339, and the
   picker's arithmetic turns it into a number all the same. The parser here does the same arithmetic.
 - **A day past the end of its month carries over.** `2099-02-31` is read as 3 March.

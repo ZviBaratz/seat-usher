@@ -310,6 +310,8 @@ func writtenScenarios() []sideScenario {
 				sideLiveSessionsPath + "c.json": `{"pid":{PID},"start_profile":"c3"}`,
 			},
 			unreadableFiles: []string{sideLiveSessionsPath + "a.json"}},
+		{name: "a 5h threshold that is blank", seats: seatsOf(shapeRoomy, shapeHalfUsed),
+			knobs: map[string]string{tuning.FiveHourExhaustedVariable: " "}},
 		{name: "live-session values of the wrong shape", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
 			files: map[string]string{sideLiveSessionsPath + "s.json": `[1] "text" 7 null` +
 				` {"pid":"{PID}","start_profile":"a1"}` +

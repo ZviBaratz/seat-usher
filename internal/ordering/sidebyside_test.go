@@ -340,6 +340,7 @@ var sideBySideKnobs = []knobSetting{
 	{tuning.FiveHourExhaustedVariable: "5"},
 	{tuning.FiveHourExhaustedVariable: "oops"},
 	{tuning.FiveHourExhaustedVariable: " 30 "},
+	{tuning.FiveHourExhaustedVariable: " "},
 	{tuning.WeekExhaustedVariable: "100"},
 	{tuning.WeekExhaustedVariable: "-5"},
 	{tuning.WeekExhaustedVariable: "+40", tuning.WeekSpentVariable: "40", tuning.CacheMaxAgeVariable: "100000"},

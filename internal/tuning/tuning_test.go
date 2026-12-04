@@ -64,6 +64,7 @@ func TestRankerFromReadsTheUnvalidatedKnobsAsTheShellDoes(t *testing.T) {
 	}{
 		{"a whole number is itself", "60", 60},
 		{"a bare word is 0", "oops", 0},
+		{"blanks only are 0 too", " \t ", 0},
 		{"a negative number is itself", "-5", -5},
 		{"a signed number is itself", "+5", 5},
 		{"surrounding blanks are ignored", " 60 ", 60},

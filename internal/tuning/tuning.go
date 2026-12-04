@@ -93,16 +93,18 @@ func plainDigits(text string) (int64, bool) {
 //
 // The picker writes `${VAR:-default}` and then compares the result inside `(( ))`. So an unset or
 // empty knob is the default, a whole number is itself, and a bare word is the name of an unset
-// variable, which is 0. That last one is a known trap, kept because it is today's behaviour:
-// `CLAUDE_PICK_5H_EXHAUSTED=oops` makes every measured seat exhausted. Anything else (a fraction, an
-// expression) falls back to the default.
+// variable, which is 0. So is a value of blanks only. Both are a known trap, kept because it is
+// today's behaviour: `CLAUDE_PICK_5H_EXHAUSTED=oops` makes every measured seat exhausted. A word
+// that names a variable the picker's shell has set is 0 here too, and that variable's value
+// there: docs/parity.md lists it. Anything else (a fraction, an expression) falls back to the
+// default.
 func shellInteger(lookup Lookup, name string, fallback int64) int64 {
 	text, isSet := lookup(name)
 	if !isSet || text == "" {
 		return fallback
 	}
 	trimmed := strings.Trim(text, " \t\n")
-	if isShellIdentifier(trimmed) {
+	if trimmed == "" || isShellIdentifier(trimmed) {
 		return 0
 	}
 	digits := trimmed

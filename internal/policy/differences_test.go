@@ -74,6 +74,14 @@ func TestDocumentedDifferencesInThePick(t *testing.T) {
 			field: "class", wantReference: "eligible", wantHere: "least-bad",
 		},
 		{
+			// The shell reads a word as a variable's name, and `UID` is one it has set: the threshold
+			// is the user's id, which is 1000 or more for a person's account, so no seat is ever behind
+			// its 5h wall. Here a word is 0 whatever it names, and a seat at 99% is behind it.
+			scenario: sideScenario{name: "a 5h threshold that names a variable the shell has set", seats: seatsOf(shapeWalledBare),
+				knobs: knob(tuning.FiveHourExhaustedVariable, "UID")},
+			field: "class", wantReference: "eligible", wantHere: "least-bad",
+		},
+		{
 			// The shell truncates a number of twenty digits to a huge one and says so on standard
 			// error, so no seat is ever behind its 5h wall. Here a number that long is not usable, the
 			// threshold is its default, and a seat at 99% is behind it.

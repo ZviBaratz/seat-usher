@@ -113,6 +113,11 @@ func install(t *testing.T, scenario sideScenario) installed {
 	for relativePath, content := range scenario.files {
 		home.WriteFile(t, relativePath, strings.ReplaceAll(content, ownPIDPlaceholder, ownPID))
 	}
+	for _, relativePath := range scenario.unreadableFiles {
+		if err := os.Chmod(filepath.Join(home.Dir, relativePath), 0); err != nil {
+			t.Fatalf("making %s unreadable: %v", relativePath, err)
+		}
+	}
 	fixture := installed{scenario: scenario, home: home, knobs: knobs}
 	fixture.restoreLedger(t)
 	return fixture

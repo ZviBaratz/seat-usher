@@ -49,7 +49,9 @@ type sideScenario struct {
 	// files are written last, by path under the fixture HOME, for the shapes no other field
 	// builds. ownPIDPlaceholder in a file's content becomes the id of a process that is alive.
 	files map[string]string
-	knobs map[string]string
+	// unreadableFiles are files, among those above, that are then made impossible to open.
+	unreadableFiles []string
+	knobs           map[string]string
 }
 
 // ownPIDPlaceholder stands for the test's own process id in a scenario's files.
@@ -284,6 +286,30 @@ func writtenScenarios() []sideScenario {
 				sideLiveSessionsPath + "b.json": `{"pid":{PID},"start_profile":"b2"} {"pid":`,
 				sideLiveSessionsPath + "c.json": `{"pid":{PID},"start_profile":"c3"}`,
 			}},
+		{name: "a live-session value that runs across two files", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
+			files: map[string]string{
+				sideLiveSessionsPath + "a.json": `{"pid":{PID},`,
+				sideLiveSessionsPath + "b.json": `"start_profile":"a1"}`,
+				sideLiveSessionsPath + "c.json": `{"pid":{PID},"start_profile":"b2"}`,
+			}},
+		{name: "a byte order mark at the start of the first live-session file", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
+			files: map[string]string{
+				sideLiveSessionsPath + "a.json": "\ufeff" + `{"pid":{PID},"start_profile":"a1"}`,
+				sideLiveSessionsPath + "b.json": `{"pid":{PID},"start_profile":"b2"}`,
+			}},
+		{name: "a byte order mark in a later live-session file hides it and the files after it", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
+			files: map[string]string{
+				sideLiveSessionsPath + "a.json": `{"pid":{PID},"start_profile":"a1"}`,
+				sideLiveSessionsPath + "b.json": "\ufeff" + `{"pid":{PID},"start_profile":"b2"}`,
+				sideLiveSessionsPath + "c.json": `{"pid":{PID},"start_profile":"c3"}`,
+			}},
+		{name: "a live-session file that cannot be opened lets one more value through", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
+			files: map[string]string{
+				sideLiveSessionsPath + "a.json": `{"pid":{PID},"start_profile":"a1"}`,
+				sideLiveSessionsPath + "b.json": `{"pid":{PID},"start_profile":"b2"} {"pid":{PID},"start_profile":"b2"}`,
+				sideLiveSessionsPath + "c.json": `{"pid":{PID},"start_profile":"c3"}`,
+			},
+			unreadableFiles: []string{sideLiveSessionsPath + "a.json"}},
 		{name: "live-session values of the wrong shape", seats: seatsOf(shapeRoomy, shapeRoomy, shapeRoomy),
 			files: map[string]string{sideLiveSessionsPath + "s.json": `[1] "text" 7 null` +
 				` {"pid":"{PID}","start_profile":"a1"}` +

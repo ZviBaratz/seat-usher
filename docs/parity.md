@@ -261,6 +261,12 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
 - **A live-session file that is not JSON hides the files after it.** The picker reads every such
   file in one jq run, in name order, and jq stops at the first text it cannot parse. The sessions
   listed in the later files are not counted as holders.
+- **A live-session file that cannot be opened hides the files after it, but for one value.** jq
+  looks for such a file before each value it reads, and by then the next value is on its way: that
+  one is still read, and nothing after it.
+- **The live-session files are one stream.** A value may begin in one file and end in the next. A
+  byte order mark is skipped at the very start and nowhere else: in a later file it is not JSON,
+  and ends the run there.
 - **A missing profile list is a warning on every pick**, and because a machine refusal quotes the last
   warning, it is then that warning the refusal quotes.
 - **The last warning is the machine refusal's reason**, whatever that warning is about.

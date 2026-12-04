@@ -126,11 +126,15 @@ func rowFigure(picked policy.Published, figure func(seat *policy.Member) reading
 }
 
 // tierOf is the picked seat's plan tier, the one string the answer takes out of a usage cache.
+//
+// The picker keeps the word `unknown` for a tier it does not have and prints that as null, so a
+// cache whose tier is that very word has no tier either.
 func tierOf(picked policy.Published) any {
-	if !picked.Facts.PlanTier.IsMeasured() {
+	tier := picked.Facts.PlanTier
+	if !tier.IsMeasured() || tier.Value == reading.UnknownText {
 		return nil
 	}
-	return textOrNull(picked.Facts.PlanTier.Value)
+	return textOrNull(tier.Value)
 }
 
 // scoreOf is a seat's score, or null for a seat that was not scored.

@@ -43,6 +43,7 @@ const (
 	maxSeatSpend         = `{"enabled":false,"used":0.0,"currency":"USD"}`
 	maxSeatPlan          = `"plan":{"tier":{"Max":20}}`
 	usageCacheFileName   = "usage_cache.json"
+	credentialFileName   = "credentials.json"
 	profilesDirectory    = "profiles"
 	profileListFileName  = "profiles.toml"
 	profileConfigFile    = "config.toml"
@@ -91,6 +92,8 @@ type TeamSeat struct {
 	// OmitFetchedAt leaves the fetch stamp out; otherwise it is FetchedSecondsAgo before now.
 	OmitFetchedAt     bool
 	FetchedSecondsAgo int64
+	// PlanTier is the plan block's tier, as JSON text. Default: no plan block at all.
+	PlanTier string
 }
 
 // Cache is the seat's usage cache as JSON.
@@ -101,12 +104,13 @@ func (s TeamSeat) Cache(nowEpoch int64) string {
 		sevenDay = Window(nowEpoch, healthyWeekPercent, HealthyWeekResetSeconds)
 	}
 	fiveHour := Window(nowEpoch, fiveHourUtilization, HealthyFiveHourResetSeconds)
-	return fmt.Sprintf(`{"five_hour":%s%s,"seven_day":%s,"weekly_scoped":%s,"spend":%s}`,
+	return fmt.Sprintf(`{"five_hour":%s%s,"seven_day":%s,"weekly_scoped":%s,"spend":%s%s}`,
 		fiveHour,
 		fetchedAtMember(nowEpoch, s.OmitFetchedAt, s.FetchedSecondsAgo),
 		sevenDay,
 		orDefault(s.WeeklyScoped, emptyWeeklyScoped),
-		orDefault(s.Spend, NoSpendBlock))
+		orDefault(s.Spend, NoSpendBlock),
+		planMember(s.PlanTier))
 }
 
 // MaxSeat describes a seat on a plan with no 5h limit, in the shape measured on real Max seats: a
@@ -148,6 +152,14 @@ func fetchedAtMember(nowEpoch int64, isOmitted bool, secondsAgo int64) string {
 	return fmt.Sprintf(`,"fetched_at":%d`, MillisAgo(nowEpoch, secondsAgo))
 }
 
+// planMember is the `,"plan":{"tier":T}` member of a cache, or nothing for a cache with no plan block.
+func planMember(tier string) string {
+	if tier == "" {
+		return ""
+	}
+	return fmt.Sprintf(`,"plan":{"tier":%s}`, tier)
+}
+
 // orDefault is value, or fallback when value is empty.
 func orDefault(value, fallback string) string {
 	if value == "" {
@@ -170,6 +182,20 @@ func (h *Home) AddProfileWithoutCredential(t *testing.T, profile, usageCache str
 	}
 	if usageCache != NoUsageCache {
 		h.WriteFile(t, UsageCachePath(profile), usageCache+"\n")
+	}
+}
+
+// ReplaceCredentialWithDanglingLink puts a symbolic link whose target does not exist where the
+// profile's credential file is: what is left when the file a link pointed at is removed.
+func (h *Home) ReplaceCredentialWithDanglingLink(t *testing.T, profile string) {
+	t.Helper()
+	credential := filepath.Join(h.ProfileDir(profile), credentialFileName)
+	if err := os.Remove(credential); err != nil {
+		t.Fatalf("removing the credential file of %s: %v", profile, err)
+	}
+	missingTarget := filepath.Join(h.Dir, "no-such-file")
+	if err := os.Symlink(missingTarget, credential); err != nil {
+		t.Fatalf("linking the credential of %s to nothing: %v", profile, err)
 	}
 }
 

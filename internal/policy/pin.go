@@ -42,10 +42,12 @@ func (e *NoCredentialError) Error() string {
 // headless caller is still refused past a ceiling: a pin says which seat, not that the machine has
 // room. The tenant is not resolved and the ledger is not written.
 //
-// It returns a NoCredentialError, and no outcome, when the seat has no credential file.
+// It returns a NoCredentialError, and no outcome, when clauth holds no credential for the seat.
+// The test is the pool's and not the last resort's stricter one: a link whose target is gone
+// still counts, as it does for the picker's pin.
 func Pin(request Request, environment Environment, profile string) (Outcome, error) {
 	store := environment.Store
-	if !store.HasCredentialFile(profile) {
+	if !store.HasCredential(profile) {
 		return Outcome{}, &NoCredentialError{Profile: profile}
 	}
 	ranker := tuning.RankerFrom(environment.Lookup)

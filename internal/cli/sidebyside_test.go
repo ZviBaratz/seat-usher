@@ -45,6 +45,9 @@ const (
 	sideWorkPath = "work"
 	// sideHomeToken stands for the fixture HOME in a case's arguments and in the compared streams.
 	sideHomeToken = "{{HOME}}"
+	// sideZoneFile is a zone the machine keeps as a file: one with a half-hour offset and no
+	// daylight saving, so that its times of day cannot be mistaken for UTC's or the fixture zone's.
+	sideZoneFile = "/usr/share/zoneinfo/Asia/Kolkata"
 	// sideClockAttempts is how many times a run is repeated until one fits inside one second. The
 	// reference picker reads the real clock, and the two sides agree byte for byte only when both
 	// read the same second.
@@ -97,6 +100,12 @@ type sideCase struct {
 	// resolve, when set, gives the `resolution` seat-usher's pool table carries for its fixture:
 	// the case is then run as a caller that resolves the tenant itself, and git must not be asked.
 	resolve func(home *reference.Home) string
+	// prepare, when set, changes the fixture after its seats are written, with every usage cache
+	// it writes dated from the given moment.
+	prepare func(t *testing.T, home *reference.Home, now int64)
+	// neededFile, when set, is a file of the machine the case reads. The case is skipped on a
+	// machine without it.
+	neededFile string
 }
 
 // usageFaultCases are command lines the parser refuses or answers without a pick.
@@ -168,6 +177,28 @@ func pickCases() []sideCase {
 		{what: "no seat at all", arguments: []string{"--dry-run", "--json"}, hasNoSeats: true},
 		{what: "no seat at all, by name", arguments: []string{"--dry-run"}, hasNoSeats: true},
 		{what: "a pinned seat that does not exist", arguments: []string{"--profile", "nobody", "--json"}},
+		{
+			what: "a pinned seat whose credential is a link to nothing", arguments: []string{"--profile", sideFreshSeat, "--dry-run", "--json"},
+			prepare: func(t *testing.T, home *reference.Home, _ int64) {
+				home.ReplaceCredentialWithDanglingLink(t, sideFreshSeat)
+			},
+		},
+		{
+			what: "a seat whose plan tier is the word for no tier", arguments: []string{"--profile", sideFreshSeat, "--dry-run", "--json"},
+			prepare: func(t *testing.T, home *reference.Home, now int64) {
+				cache := reference.TeamSeat{PlanTier: `"unknown"`, FetchedSecondsAgo: sideCacheAgeSeconds}.Cache(now)
+				home.AddProfile(t, sideFreshSeat, cache)
+				home.SetCacheAge(t, sideFreshSeat, now, sideCacheAgeSeconds)
+			},
+		},
+		{
+			what: "a zone given as a file's path", arguments: []string{"--dry-run"}, hasOnlyASpentSeat: true,
+			variables: map[string]string{"TZ": ":" + sideZoneFile}, neededFile: sideZoneFile,
+		},
+		{
+			what: "a zone given as a file's path, with no colon before it", arguments: []string{"--dry-run"}, hasOnlyASpentSeat: true,
+			variables: map[string]string{"TZ": sideZoneFile}, neededFile: sideZoneFile,
+		},
 		table("a directory under a path route", "--dry-run", "--json", "--dir", sideHomeToken+"/"+sideWorkPath),
 		table("a directory below a path route", "--dry-run", "--explain", "--dir", sideHomeToken+"/"+sideWorkPath+"/deeper"),
 		table("a directory no route names", "--dry-run", "--json", "--dir", sideHomeToken),
@@ -236,6 +267,11 @@ func TestPicksAgreeWithTheReferencePicker(t *testing.T) {
 // any difference in the exit code or in either stream.
 func compareCommands(t *testing.T, dotfiles string, run sideCase) {
 	t.Helper()
+	if run.neededFile != "" {
+		if _, err := os.Stat(run.neededFile); err != nil {
+			t.Skipf("this machine has no %s", run.neededFile)
+		}
+	}
 	for attempt := 0; attempt < sideClockAttempts; attempt++ {
 		now := time.Now().Unix()
 		referenceHome, ownHome := sideHome(t, run, now), sideHome(t, run, now)
@@ -291,13 +327,24 @@ func sideHome(t *testing.T, run sideCase, now int64) *reference.Home {
 	}
 	home.AddRepository(t, sideRoutedRepository, reference.RepositoryRemote{Name: "origin", URL: "git@github.com:Acme/widgets.git"})
 	home.AddRepository(t, sideStrangerRepository, reference.RepositoryRemote{Name: "origin", URL: "https://github.com/someone/widgets"})
+	addSideSeats(t, home, run, now)
+	if run.prepare != nil {
+		run.prepare(t, home, now)
+	}
+	return home
+}
+
+// addSideSeats gives a fixture the seats its case asks for: none, one that is spent, or the three
+// the comparison tells apart.
+func addSideSeats(t *testing.T, home *reference.Home, run sideCase, now int64) {
+	t.Helper()
 	if run.hasNoSeats {
-		return home
+		return
 	}
 	if run.hasOnlyASpentSeat {
 		home.AddProfile(t, sideFreshSeat, reference.TeamSeat{FiveHourUtilization: sideSpentFiveHour, FetchedSecondsAgo: sideCacheAgeSeconds}.Cache(now))
 		home.SetCacheAge(t, sideFreshSeat, now, sideCacheAgeSeconds)
-		return home
+		return
 	}
 	caches := map[string]string{
 		sideFreshSeat: reference.TeamSeat{FetchedSecondsAgo: sideCacheAgeSeconds}.Cache(now),
@@ -308,7 +355,6 @@ func sideHome(t *testing.T, run sideCase, now int64) *reference.Home {
 		home.AddProfile(t, profile, cache)
 		home.SetCacheAge(t, profile, now, sideCacheAgeSeconds)
 	}
-	return home
 }
 
 // noLedger stands for a fixture whose runs left no ledger.

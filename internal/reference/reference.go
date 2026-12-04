@@ -122,9 +122,9 @@ const NoUsageCache = ""
 // NoUsageCache for a seat that has never been measured.
 func (h *Home) AddProfile(t *testing.T, profile, usageCache string) {
 	t.Helper()
-	h.WriteFile(t, filepath.Join(clauthRootPath, "profiles", profile, "credentials.json"), "")
+	h.WriteFile(t, filepath.Join(clauthRootPath, profilesDirectory, profile, credentialFileName), "")
 	if usageCache != NoUsageCache {
-		h.WriteFile(t, filepath.Join(clauthRootPath, "profiles", profile, "usage_cache.json"), usageCache+"\n")
+		h.WriteFile(t, UsageCachePath(profile), usageCache+"\n")
 	}
 }
 

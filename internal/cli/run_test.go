@@ -5,6 +5,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+
+	"github.com/ZviBaratz/seat-usher/internal/reference"
 )
 
 // decoded reads a run's JSON answer.
@@ -197,5 +199,32 @@ func TestAUsageFaultPrintsTheFaultAndTheUsageOnStandardError(t *testing.T) {
 	answer := newScene(t).run("--nope")
 	if want := "seat-usher: unknown option: --nope\n" + ContractUsage("seat-usher") + AdditionsUsage(); answer.exitCode != ExitUsage || answer.stdout != "" || answer.stderr != want {
 		t.Errorf("got exit %d, standard output %q and:\n%s\nwant:\n%s", answer.exitCode, answer.stdout, answer.stderr, want)
+	}
+}
+
+// The picker's pin tests that a credential is there, or is a link, and never opens it. A link whose
+// target is gone is therefore still a seat to pin.
+func TestAPinnedSeatWhoseCredentialIsALinkToNothingIsStillPinned(t *testing.T) {
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	scene.home.ReplaceCredentialWithDanglingLink(t, "a1")
+	answer := scene.run("--profile", "a1", "--dry-run", "--json")
+	if answer.exitCode != 0 || decoded(t, answer)["profile"] != "a1" {
+		t.Errorf("exit %d, standard error %q and:\n%s", answer.exitCode, answer.stderr, answer.stdout)
+	}
+}
+
+// The picker keeps the word `unknown` for a plan tier it does not have, and prints that as null.
+func TestAPlanTierWrittenAsTheWordForNoneIsNoTier(t *testing.T) {
+	tiers := map[string]any{`"unknown"`: nil, `"Team"`: "Team", `{"Max":20}`: "Max", `{"unknown":1}`: nil}
+	for tierText, want := range tiers {
+		scene := newScene(t)
+		cache := reference.TeamSeat{PlanTier: tierText, FetchedSecondsAgo: sceneCacheAgeSeconds}.Cache(scene.moment)
+		scene.home.AddProfile(t, "a1", cache)
+		scene.home.SetCacheAge(t, "a1", scene.moment, sceneCacheAgeSeconds)
+		object := decoded(t, scene.run("--profile", "a1", "--dry-run", "--json"))
+		if got, isPrinted := object["tier"]; !isPrinted || got != want {
+			t.Errorf("a plan tier of %s: the answer's tier is %v (printed: %t), want %v", tierText, got, isPrinted, want)
+		}
 	}
 }

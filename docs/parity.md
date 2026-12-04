@@ -252,6 +252,8 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
 - **A knob of blanks only is 0 too.** The shell reads ` ` as it reads a word that names nothing.
 - **A malformed zone still yields an instant.** `2099-01-01T00:00:00+1:30` is not RFC 3339, and the
   picker's arithmetic turns it into a number all the same. The parser here does the same arithmetic.
+- **A zone written without a colon keeps all four digits as its hours.** `+0530` is read as 530
+  hours and 30 minutes. `+0000` reads right, and clauth writes `+00:00`.
 - **A day past the end of its month carries over.** `2099-02-31` is read as 3 March.
 - **A utilization that is present and not a number loses the whole reading** in the 5h block, and only
   itself in the weekly block. The picker's one jq program fails on the first and tolerates the second.

@@ -13,7 +13,9 @@ import (
 const (
 	startOf2099UTC         = 4070908800
 	startOf2099AtMinus0300 = 4070919600
-	startOfFebruary2099UTC = 4073587200
+	// A zone written `+0530` keeps all four digits as its hours: 530 hours and 30 minutes.
+	startOf2099AtCompact0530 = startOf2099UTC - (530*60*60 + 30*60)
+	startOfFebruary2099UTC   = 4073587200
 	// 2099 is not a leap year, so 31 February is 3 March: 61 days into the year.
 	thirdOfMarch2099UTC = startOf2099UTC + 61*24*60*60
 )
@@ -29,6 +31,7 @@ func TestParseReadsTheZoneAsPartOfTheInstant(t *testing.T) {
 		{"a +00:00 offset is read as UTC", "2099-01-01T00:00:00.000000+00:00", startOf2099UTC},
 		{"a Z designator is read as UTC", "2099-01-01T00:00:00Z", startOf2099UTC},
 		{"a +hhmm offset is read as UTC", "2099-01-01T00:00:00+0000", startOf2099UTC},
+		{"a +hhmm offset that is not zero keeps all four digits as its hours", "2099-01-01T00:00:00+0530", startOf2099AtCompact0530},
 		{"a non-zero offset is applied", "2099-01-01T00:00:00-03:00", startOf2099AtMinus0300},
 		{"no zone at all is read as UTC, not as local time", "2099-01-01T00:00:00", startOf2099UTC},
 		{"the weekly instant of the same fixture", "2099-02-01T00:00:00.000000+00:00", startOfFebruary2099UTC},

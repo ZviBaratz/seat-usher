@@ -103,8 +103,10 @@ func Classify(facts judge.Facts, knobs tuning.Ranker) Verdict {
 	modelVerdict := JudgeModelWindow(facts, knobs)
 	switch modelVerdict.Kind {
 	case ModelWindowWall:
+		modelUtilizationText := utilizationText(modelVerdict.Utilization)
+		noSpend := noSpendPhrase(facts.Spend)
 		return Verdict{ClassExhausted, fmt.Sprintf("%s window %s%% used and %s",
-			modelVerdict.Label, utilizationText(modelVerdict.Utilization), noSpendPhrase(facts.Spend))}
+			modelVerdict.Label, modelUtilizationText, noSpend)}
 	case ModelWindowUnmeasured:
 		return Verdict{ClassUnknown, modelVerdict.Why}
 	}

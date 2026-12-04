@@ -80,7 +80,8 @@ func (p *picker) noteSpill(profile string) {
 	if when := p.resetText(p.outcome.SpillReset); when != "" {
 		earliest = "; its earliest reset is " + when
 	}
-	p.warn(fmt.Sprintf("spilled to '%s': every member of %s is exhausted%s", profile, p.poolLabel(), earliest))
+	poolLabel := p.poolLabel()
+	p.warn(fmt.Sprintf("spilled to '%s': every member of %s is exhausted%s", profile, poolLabel, earliest))
 }
 
 // poolLabel names the pool in a message. The branch is spelled out because the short form once

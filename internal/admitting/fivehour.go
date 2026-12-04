@@ -56,8 +56,11 @@ func fiveHourRefusal(facts judge.Facts, cacheMaxAgeSeconds tuning.Whole) string 
 			profile, fiveHourPercent.Text())
 	}
 	if resetsIn.IsMeasured() && resetsIn.Value < 0 {
+		fiveHourText := fiveHourPercent.Text()
+		resetAt := instantText(facts.FiveHour.ResetsAtEpoch)
+		secondsSinceReset := -resetsIn.Value
 		return fmt.Sprintf("%s's 5h reading (%s%%) is for a window that reset at %s (%ds ago; the threshold is now); a rolled window is an unmeasured one",
-			profile, fiveHourPercent.Text(), instantText(facts.FiveHour.ResetsAtEpoch), -resetsIn.Value)
+			profile, fiveHourText, resetAt, secondsSinceReset)
 	}
 	return ""
 }

@@ -86,12 +86,14 @@ func (p *picker) lookAt(profile string) {
 	week := facts.Week.Utilization
 	if member.Class == ClassEligible && week.IsMeasured() && week.Value >= p.ranker.WeekSpentPercent {
 		member.Class = ClassWeeklySpent
-		member.Why = fmt.Sprintf("7d window spent (%s%%)", week.Text())
+		weekText := week.Text()
+		member.Why = fmt.Sprintf("7d window spent (%s%%)", weekText)
 	}
 	// The session model's own window is the second demotion.
 	if member.Class == ClassEligible && member.ModelWindow.Kind == ordering.ModelWindowBilling {
 		member.Class = ClassWeeklySpent
-		member.Why = fmt.Sprintf("%s window spent (%s%%)", member.ModelWindow.Label, member.ModelWindow.Utilization.Text())
+		modelUtilizationText := member.ModelWindow.Utilization.Text()
+		member.Why = fmt.Sprintf("%s window spent (%s%%)", member.ModelWindow.Label, modelUtilizationText)
 	}
 
 	switch member.Class {
@@ -110,7 +112,8 @@ func (p *picker) lookAt(profile string) {
 		kind := wallKindOf(facts, member.ModelWindow, p.ranker)
 		windowText := ""
 		if kind == WallModel {
-			windowText = fmt.Sprintf("%s %s%%", member.ModelWindow.Label, member.ModelWindow.Utilization.Text())
+			modelUtilizationText := member.ModelWindow.Utilization.Text()
+			windowText = fmt.Sprintf("%s %s%%", member.ModelWindow.Label, modelUtilizationText)
 		}
 		p.outcome.Exhausted = append(p.outcome.Exhausted, Walled{
 			Member:     member,

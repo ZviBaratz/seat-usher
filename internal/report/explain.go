@@ -73,7 +73,8 @@ func Explain(outcome policy.Outcome, explanation Explanation) []string {
 		if outcome.IsSpilled {
 			engagement = "engaged: every pool member is exhausted"
 		}
-		line(fmt.Sprintf("  spill:    %s (%s)", strings.Join(outcome.Pool.Spill, " "), engagement))
+		spillSeats := strings.Join(outcome.Pool.Spill, " ")
+		line(fmt.Sprintf("  spill:    %s (%s)", spillSeats, engagement))
 	}
 
 	line(fmt.Sprintf(explainRowFormat, "PROFILE", "CLASS", "5H", "7D", "AGE", "HOLD", "SCORE", "WHY"))
@@ -83,8 +84,10 @@ func Explain(outcome policy.Outcome, explanation Explanation) []string {
 	for _, phrase := range outcome.Skipped {
 		line("  skipped: " + phrase)
 	}
-	line(fmt.Sprintf("  machine: load %s on %s threads, swap %s",
-		oneMinuteLoadOrUnknown(outcome), outcome.Machine.CPUThreads.Text(), percentOrUnknown(outcome.Machine.SwapUsedPercent)))
+	load := oneMinuteLoadOrUnknown(outcome)
+	threads := outcome.Machine.CPUThreads.Text()
+	swap := percentOrUnknown(outcome.Machine.SwapUsedPercent)
+	line(fmt.Sprintf("  machine: load %s on %s threads, swap %s", load, threads, swap))
 	for _, warning := range outcome.Warnings {
 		line("  warning: " + warning)
 	}

@@ -165,17 +165,30 @@ var (
 	lowestCodepoint = [...]rune{0, 0, 0x80, 0x800, 0x10000}
 )
 
+// Bounds of a sequence's first byte, by the sequence's length in bytes. 0xc0 and 0xc1 could only
+// start an overlong form, and a byte past 0xf4 a character past the last one.
+const (
+	// A byte below this one is a character on its own.
+	firstByteOfLongerSequences = 0x80
+	firstTwoByteLead           = 0xc2
+	lastTwoByteLead            = 0xdf
+	firstThreeByteLead         = 0xe0
+	lastThreeByteLead          = 0xef
+	firstFourByteLead          = 0xf0
+	lastFourByteLead           = 0xf4
+)
+
 // codingLength is how many bytes a sequence that starts with the given byte has, and 0 for a byte
 // that starts none: a continuation byte, and the bytes UTF-8 never uses.
 func codingLength(first byte) int {
 	switch {
-	case first < 0x80:
+	case first < firstByteOfLongerSequences:
 		return 1
-	case first >= 0xc2 && first <= 0xdf:
+	case first >= firstTwoByteLead && first <= lastTwoByteLead:
 		return 2
-	case first >= 0xe0 && first <= 0xef:
+	case first >= firstThreeByteLead && first <= lastThreeByteLead:
 		return 3
-	case first >= 0xf0 && first <= 0xf4:
+	case first >= firstFourByteLead && first <= lastFourByteLead:
 		return 4
 	default:
 		return 0

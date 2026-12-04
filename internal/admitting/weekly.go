@@ -268,11 +268,13 @@ func stateOfWeeklyRefusal(worst weeklyCandidate, spend clauthstore.SpendState) s
 // weeklyRefusalReason is the sentence for a refusal on a weekly window.
 func weeklyRefusalReason(worst weeklyCandidate, profile, weekSpentText string) string {
 	window := worst.window
+	windowName := window.name()
 	resetsAt := instantText(window.ResetsAtEpoch)
 	if window.State == judge.ModelWindowUnreadable {
 		return fmt.Sprintf("%s's %s window governs the lane and %s (resets %s); refusing rather than assuming it is below %s=%s%%",
-			profile, window.name(), worst.why, resetsAt, tuning.WeekSpentVariable, weekSpentText)
+			profile, windowName, worst.why, resetsAt, tuning.WeekSpentVariable, weekSpentText)
 	}
+	usedPercent := window.Utilization.Text()
 	return fmt.Sprintf("%s's %s window is %s%% used (resets %s), at or past %s=%s%%, and %s",
-		profile, window.name(), window.Utilization.Text(), resetsAt, tuning.WeekSpentVariable, weekSpentText, worst.why)
+		profile, windowName, usedPercent, resetsAt, tuning.WeekSpentVariable, weekSpentText, worst.why)
 }

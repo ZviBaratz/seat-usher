@@ -174,10 +174,14 @@ func Assess(load Load, thresholds tuning.Machine) Pressure {
 		// Hundredths of load per thread is the load as a percentage of the threads.
 		loadPercent := loadHundredths / threads.Value
 		if loadPercent >= thresholds.LoadWarnPercent {
+			wholeLoad := loadHundredths / hundredths
+			loadFractionHundredths := loadHundredths % hundredths
+			wholeLoadPerThread := loadPercent / hundredths
+			loadPerThreadFractionTenths := loadPercent % hundredths / tenthsPerHundredths
 			pressure.Warnings = append(pressure.Warnings, fmt.Sprintf(
 				"machine: load %d.%02d on %d threads (%d.%dx) — a new session will thrash",
-				loadHundredths/hundredths, loadHundredths%hundredths, threads.Value,
-				loadPercent/hundredths, loadPercent%hundredths/tenthsPerHundredths))
+				wholeLoad, loadFractionHundredths, threads.Value,
+				wholeLoadPerThread, loadPerThreadFractionTenths))
 			if thresholds.LoadMaxPercent > 0 && loadPercent >= thresholds.LoadMaxPercent {
 				pressure.IsPastCeiling = true
 			}

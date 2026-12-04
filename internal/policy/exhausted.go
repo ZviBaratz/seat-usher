@@ -48,8 +48,9 @@ func (p *picker) settleExhaustedPool() bool {
 		if when := p.resetText(outcome.LeastBadReset); when != "" && !hasRolled(outcome.LeastBadReset) {
 			earliest = fmt.Sprintf(" (earliest reset %s, on %s)", when, outcome.LeastBad)
 		}
+		poolLabel := p.poolLabel()
 		modelWallReason = fmt.Sprintf("every member of %s is walled for %s — %s is spent with no spend headroom%s",
-			p.poolLabel(), p.request.Model, scope, earliest)
+			poolLabel, p.request.Model, scope, earliest)
 	}
 
 	if p.request.IsStrict {
@@ -57,7 +58,8 @@ func (p *picker) settleExhaustedPool() bool {
 			p.refuse(ExitNoSeat, StateExhausted, modelWallReason)
 			p.reportExhausted(reportModelWall, true)
 		} else {
-			p.refuse(ExitNoSeat, StateExhausted, fmt.Sprintf("every member of %s is exhausted — a spent 5h window, or a spent week with no spend headroom", p.poolLabel()))
+			poolLabel := p.poolLabel()
+			p.refuse(ExitNoSeat, StateExhausted, fmt.Sprintf("every member of %s is exhausted — a spent 5h window, or a spent week with no spend headroom", poolLabel))
 			p.reportExhausted(reportStrict, false)
 		}
 		return true
@@ -67,7 +69,8 @@ func (p *picker) settleExhaustedPool() bool {
 			p.refuse(ExitNoSeat, StateExhausted, modelWallReason)
 			p.reportExhausted(reportModelWall, false)
 		} else {
-			p.refuse(ExitNoSeat, StateExhausted, fmt.Sprintf("every member of %s is spent for the week — a seat in this state refuses every model", p.poolLabel()))
+			poolLabel := p.poolLabel()
+			p.refuse(ExitNoSeat, StateExhausted, fmt.Sprintf("every member of %s is spent for the week — a seat in this state refuses every model", poolLabel))
 			p.reportExhausted(reportWeekWall, false)
 		}
 		return true

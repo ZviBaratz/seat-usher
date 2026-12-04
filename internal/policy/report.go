@@ -138,17 +138,20 @@ func (p *picker) reportExhausted(mode reportMode, isModelWallStrict bool) {
 // memberLine is one exhausted seat's line of the report: its 5h figure, its week, the model's
 // window when that is the wall, and when the wall ends.
 func (p *picker) memberLine(seat Walled) string {
-	fiveHour := fmt.Sprintf("5h %s%%", seat.Facts.FiveHour.Utilization.Text())
+	fiveHourUtilizationText := seat.Facts.FiveHour.Utilization.Text()
+	fiveHour := fmt.Sprintf("5h %s%%", fiveHourUtilizationText)
 	if seat.Facts.NoFiveHourLimit {
 		fiveHour = fiveHourNoLimit
 	}
 	week := "7d unknown"
 	if seat.Facts.Week.Utilization.IsMeasured() {
-		week = fmt.Sprintf("7d %s%%", seat.Facts.Week.Utilization.Text())
+		weekUtilizationText := seat.Facts.Week.Utilization.Text()
+		week = fmt.Sprintf("7d %s%%", weekUtilizationText)
 	}
 	window := ""
 	if seat.WindowText != "" {
 		window = " · " + seat.WindowText
 	}
-	return fmt.Sprintf("%s%s  %s · %s%s (%s)", reportIndent, seat.Profile, fiveHour, week, window, p.windowText(seat.BlockReset))
+	blockResetText := p.windowText(seat.BlockReset)
+	return fmt.Sprintf("%s%s  %s · %s%s (%s)", reportIndent, seat.Profile, fiveHour, week, window, blockResetText)
 }

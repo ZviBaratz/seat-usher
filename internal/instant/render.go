@@ -13,6 +13,12 @@ import (
 // writes such an instant, and the parser above still reads one.
 func UTCText(epochSeconds int64) string {
 	moment := time.Unix(epochSeconds, 0).UTC()
+	year := moment.Year()
+	month := int(moment.Month())
+	day := moment.Day()
+	hour := moment.Hour()
+	minute := moment.Minute()
+	second := moment.Second()
 	return fmt.Sprintf("%d-%02d-%02dT%02d:%02d:%02dZ",
-		moment.Year(), int(moment.Month()), moment.Day(), moment.Hour(), moment.Minute(), moment.Second())
+		year, month, day, hour, minute, second)
 }

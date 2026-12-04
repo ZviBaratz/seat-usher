@@ -61,6 +61,9 @@ comparison under a process cap, how the picker's answers are recorded, and what 
 
 Requires Go 1.25 or newer. The module has no dependencies outside the standard library.
 
+Linux only. It reads the machine's load from `/proc` and takes POSIX record locks, and it has been
+run and tested nowhere else.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

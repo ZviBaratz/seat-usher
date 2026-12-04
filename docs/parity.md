@@ -47,6 +47,14 @@ A pick reads the clock several times in the picker and is handed one moment here
 figures are measured from, and the moment a wait is turned back into a time of day. Each field is
 therefore compared on its own against every pair of moments the picker's run spanned.
 
+One answer of the picker's is that of no moment. It measures each exhausted seat's wait from its own
+reading of the clock, and names the seat with the shortest wait as the earliest to reset. When two
+seats reset at the same second and the clock ticks between the two readings, the second seat's wait
+is one second shorter, and the picker names it. This code measures both from one moment and names
+the first, as the picker does when the clock does not tick. The comparison fails on such a fixture
+when that happens and passes when it is run again: it was seen once, on 2026-12-04, in the fixture
+of a walled Max pool that spills.
+
 One more pick per fixture is made for real, and the ledger each implementation leaves is compared.
 
 The comparison itself is checked. A copy of the code with eight rules broken, one in each part of

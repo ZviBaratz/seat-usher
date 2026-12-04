@@ -36,6 +36,8 @@ type JournalRequest struct {
 	Model, Effort, EstimatedMinutes string
 	// The switches the caller set.
 	IsStrict, IsForced, IsDryRun, HasGate bool
+	// SkipsDirectory is a pick whose caller builds its own account directory.
+	SkipsDirectory bool
 }
 
 // JournalLine prints one entry as one line of JSON, without the line's end.
@@ -62,6 +64,7 @@ func JournalLine(entry JournalEntry) string {
 			{"strict", request.IsStrict},
 			{"force", request.IsForced},
 			{"dry_run", request.IsDryRun},
+			{"no_account_dir", request.SkipsDirectory},
 			{"gate", request.HasGate},
 			{"model", textOrNull(request.Model)},
 			{"effort", textOrNull(request.Effort)},

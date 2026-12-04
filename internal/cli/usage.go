@@ -53,6 +53,18 @@ var additionsUsage = []string{
 	"  --account-dir-builder C",
 	"                the command that builds a seat's account directory: it is",
 	"                run with the seat's name and prints the directory",
+	"  --no-account-dir",
+	"                pick for real, ledger entry included, and build no account",
+	"                directory: for a caller that builds its own. config_dir is",
+	"                null, and a builder named beside it is not run",
+	"  --verdict P [--model M]",
+	"                no pick: one JSON object with the ranker's verdict on the",
+	"                seat P as it stands, for M when one is named. Exit 0",
+	"                whatever the verdict",
+	"",
+	"The pool table may carry the caller's own answer to \"which tenant\", as",
+	"\"resolution\": {\"tenant\", \"state\", \"why\"}. It is then taken as it is, and",
+	"the directory is not resolved here.",
 }
 
 // programToken stands for the program's name in the usage text.

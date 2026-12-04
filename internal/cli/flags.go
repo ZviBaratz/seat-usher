@@ -31,6 +31,10 @@ type Invocation struct {
 	PoolTablePath string
 	// BuilderPath is the command that builds a seat's account directory, or empty for none.
 	BuilderPath string
+	// SkipsAccountDirectory makes a real pick, ledger entry included, and builds no directory.
+	SkipsAccountDirectory bool
+	// VerdictProfile is the one seat the caller wants the ranker's verdict on, or empty for a pick.
+	VerdictProfile string
 }
 
 // What the parser fills in when the caller does not say.
@@ -70,6 +74,7 @@ var valueOptions = []valueOption{
 	{"--program", "--program needs a name", func(i *Invocation) *string { return &i.Program }},
 	{"--pool-table", "--pool-table needs a file, or - for standard input", func(i *Invocation) *string { return &i.PoolTablePath }},
 	{"--account-dir-builder", "--account-dir-builder needs a command", func(i *Invocation) *string { return &i.BuilderPath }},
+	{"--verdict", "--verdict needs a seat's name", func(i *Invocation) *string { return &i.VerdictProfile }},
 }
 
 // switches are the options that take no value.
@@ -80,6 +85,8 @@ var switches = map[string]func(invocation *Invocation){
 	"--explain": func(i *Invocation) { i.WantsExplanation = true },
 	"--dry-run": func(i *Invocation) { i.IsDryRun = true },
 	"--gate":    func(i *Invocation) { i.HasGate = true },
+	// Not part of the contract: see the usage text's additions.
+	"--no-account-dir": func(i *Invocation) { i.SkipsAccountDirectory = true },
 }
 
 // estimatedMinutesOption is the one option whose value is checked as it is read.
@@ -133,6 +140,10 @@ func Parse(arguments []string, program string) (Invocation, error) {
 	}
 	if invocation.HasGate && (invocation.Model == "" || invocation.Effort == "") {
 		return invocation, &UsageError{"--gate needs --model and --effort"}
+	}
+	if fault := verdictFault(invocation); fault != "" {
+		// Reached only by a command line that asks for a verdict, which the contract has none of.
+		return invocation, &UsageError{fault}
 	}
 	return invocation, nil
 }

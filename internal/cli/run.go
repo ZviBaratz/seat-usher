@@ -66,6 +66,9 @@ func Run(arguments []string, system System) int {
 		say(system.Stdout, usageText(program))
 		return policy.ExitPicked
 	}
+	if invocation.VerdictProfile != "" {
+		return runVerdict(invocation, system)
+	}
 
 	outcome, rates, err := decide(invocation, system)
 	var noCredential *policy.NoCredentialError
@@ -84,8 +87,10 @@ func Run(arguments []string, system System) int {
 	}
 	// The gate runs before the account directory is built: the builder reconciles the seat's
 	// credential store as it goes, and a seat the gate refuses should leave nothing behind but the
-	// answer.
-	if picked := answer.Outcome; picked.ExitCode == policy.ExitPicked && picked.Profile != "" && !invocation.IsDryRun {
+	// answer. A caller that builds its own account directories asks for none: the pick is still a
+	// real one, its ledger entry is written, and a builder named beside it is not run.
+	wantsDirectory := !invocation.IsDryRun && !invocation.SkipsAccountDirectory
+	if picked := answer.Outcome; picked.ExitCode == policy.ExitPicked && picked.Profile != "" && wantsDirectory {
 		answer.ConfigDir = buildAccountDirectory(invocation.BuilderPath, picked.Profile, system.Environment)
 		if answer.ConfigDir == "" {
 			answer.Outcome.Warnings = append(answer.Outcome.Warnings,
@@ -114,6 +119,7 @@ func journal(invocation Invocation, system System, exitCode int, answer *report.
 			IsForced:         invocation.IsForced,
 			IsDryRun:         invocation.IsDryRun,
 			HasGate:          invocation.HasGate,
+			SkipsDirectory:   invocation.SkipsAccountDirectory,
 		},
 		ExitCode: exitCode,
 		Answer:   answer,
@@ -140,16 +146,7 @@ func directoryOf(invocation Invocation, system System) string {
 // credential file.
 func decide(invocation Invocation, system System) (policy.Outcome, map[string]string, error) {
 	home, _ := system.Lookup(homeVariable)
-	environment := policy.Environment{
-		Store:       clauthstore.Store{Root: home + clauthRootBelowHome},
-		AccountRoot: tuning.AccountRoot(system.Lookup, home),
-		ProcRoot:    tuning.ProcRoot(system.Lookup),
-		Lookup:      system.Lookup,
-		Now:         system.Now(),
-		Zone:        zoneFrom(system.Lookup),
-		IsAlive:     system.IsAlive,
-		Program:     invocation.Program,
-	}
+	environment := environmentOf(invocation, system)
 	request := policy.Request{
 		IsStrict: invocation.IsStrict,
 		IsForced: invocation.IsForced,
@@ -177,7 +174,11 @@ func decide(invocation Invocation, system System) (policy.Outcome, map[string]st
 		return outcome, document.Rates, err
 	}
 	request.Tenant = tenants.Resolution{Tenant: invocation.Tenant}
-	if invocation.Tenant == "" {
+	if resolution, wasResolved := document.CallerResolved(); invocation.Tenant == "" && wasResolved {
+		// The caller resolved the directory with its own resolver. Its answer is taken whole, a
+		// refusal included, and git is not asked a second time.
+		request.Tenant = resolution
+	} else if invocation.Tenant == "" {
 		git := system.Git
 		if git == nil {
 			git = tenants.GitCommand(system.Environment)
@@ -187,6 +188,21 @@ func decide(invocation Invocation, system System) (policy.Outcome, map[string]st
 		})
 	}
 	return policy.Pick(request, environment), document.Rates, nil
+}
+
+// environmentOf is what a decision reads from, apart from the pool table.
+func environmentOf(invocation Invocation, system System) policy.Environment {
+	home, _ := system.Lookup(homeVariable)
+	return policy.Environment{
+		Store:       clauthstore.Store{Root: home + clauthRootBelowHome},
+		AccountRoot: tuning.AccountRoot(system.Lookup, home),
+		ProcRoot:    tuning.ProcRoot(system.Lookup),
+		Lookup:      system.Lookup,
+		Now:         system.Now(),
+		Zone:        zoneFrom(system.Lookup),
+		IsAlive:     system.IsAlive,
+		Program:     invocation.Program,
+	}
 }
 
 // readPoolTable reads the pool table from where the caller said it is. No path is no table: the

@@ -26,6 +26,29 @@ type Document struct {
 	FlatPool []string `json:"flat_pool"`
 	// Rates is the gate's rate table, keyed "<model>:<effort>".
 	Rates map[string]string `json:"rates"`
+	// Resolution is the tenant a caller has already resolved for the directory, with its own
+	// resolver, or nil for a caller that leaves the resolving to seat-usher. A caller that shares
+	// its resolver with other tools hands the answer over whole, a refusal included, so that the
+	// pick says what those tools say.
+	Resolution *CallerResolution `json:"resolution"`
+}
+
+// CallerResolution is a resolver's answer as a caller hands it over in the pool table.
+type CallerResolution struct {
+	// Tenant is the tenant, or empty when the resolver chose none.
+	Tenant string `json:"tenant"`
+	// State is the resolver's state, such as `matched`, `default`, `none`, `bad-table` or
+	// `git-error`, and Why its reason.
+	State string `json:"state"`
+	Why   string `json:"why"`
+}
+
+// CallerResolved is the resolution the caller handed over, and whether it handed one over.
+func (d Document) CallerResolved() (Resolution, bool) {
+	if d.Resolution == nil {
+		return Resolution{}, false
+	}
+	return Resolution{Tenant: d.Resolution.Tenant, State: d.Resolution.State, Why: d.Resolution.Why}, true
 }
 
 // ParseDocument reads a pool table from its JSON text. A key the document does not know is

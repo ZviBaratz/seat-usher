@@ -169,6 +169,13 @@ func (s Store) HasCredentialFile(profile string) bool {
 	return err == nil && info.Mode().IsRegular()
 }
 
+// HasProfileDirectory reports whether clauth keeps a directory under this name at all, with or
+// without a credential in it. A session's record can name a seat that has since been removed.
+func (s Store) HasProfileDirectory(profile string) bool {
+	info, err := os.Stat(s.profileDirectory(profile))
+	return err == nil && info.IsDir()
+}
+
 // RegisteredProfiles lists the profiles clauth holds a credential for, in name order.
 //
 // A directory under profiles/ is not a profile unless it holds a credential file: clauth leaves

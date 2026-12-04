@@ -11,7 +11,7 @@ import (
 	"github.com/ZviBaratz/seat-usher/internal/reference"
 )
 
-// sceneMoment is the second every scene's clock stands at.
+// sceneMoment is the second a scene's clock stands at unless a test moves it.
 const sceneMoment = 1_800_000_000
 
 // sceneCacheAgeSeconds is how long before the scene's moment its usage caches were written.
@@ -20,18 +20,22 @@ const sceneCacheAgeSeconds = 30
 // scene is a fixture HOME, and what a run on it is given besides its arguments.
 type scene struct {
 	home *reference.Home
+	// moment is the second the scene's clock stands at.
+	moment int64
 	// variables are the run's environment, and stdin its standard input.
 	variables map[string]string
 	stdin     string
 	// elapsed is what the run's stopwatch reads, or nil for a run with none.
 	elapsed func() time.Duration
+	// gitRuns counts how many times a run asked git about a directory.
+	gitRuns int
 }
 
 // newScene makes an empty fixture whose runs read no real clock, no real load and no real git.
 func newScene(t *testing.T) *scene {
 	t.Helper()
 	home := reference.NewHome(t)
-	return &scene{home: home, variables: map[string]string{
+	return &scene{home: home, moment: sceneMoment, variables: map[string]string{
 		"HOME":                     home.Dir,
 		"TZ":                       "UTC",
 		"CLAUDE_ACCOUNT_DIRS_ROOT": home.AccountRoot(),
@@ -42,9 +46,9 @@ func newScene(t *testing.T) *scene {
 // addSeat registers a seat with a 5h window at the given utilization, measured half a minute ago.
 func (s *scene) addSeat(t *testing.T, profile, fiveHourUtilization string) {
 	t.Helper()
-	cache := reference.TeamSeat{FiveHourUtilization: fiveHourUtilization, FetchedSecondsAgo: sceneCacheAgeSeconds}.Cache(sceneMoment)
+	cache := reference.TeamSeat{FiveHourUtilization: fiveHourUtilization, FetchedSecondsAgo: sceneCacheAgeSeconds}.Cache(s.moment)
 	s.home.AddProfile(t, profile, cache)
-	s.home.SetCacheAge(t, profile, sceneMoment, sceneCacheAgeSeconds)
+	s.home.SetCacheAge(t, profile, s.moment, sceneCacheAgeSeconds)
 }
 
 // addBuilder writes an account-directory builder into the fixture and returns its path.
@@ -70,13 +74,14 @@ func (s *scene) run(arguments ...string) ownAnswer {
 			return value, isSet
 		},
 		Environment:      []string{},
-		Now:              func() int64 { return sceneMoment },
+		Now:              func() int64 { return s.moment },
 		WorkingDirectory: s.home.Dir,
 		Program:          "seat-usher",
 		IsAlive:          func(string) bool { return false },
 		Elapsed:          s.elapsed,
 		Git: func(string, ...string) (string, int) {
 			// No directory of a scene is a repository.
+			s.gitRuns++
 			return "", 1
 		},
 	})

@@ -66,6 +66,10 @@ func Run(arguments []string, system System) int {
 		say(system.Stdout, usageText(program))
 		return policy.ExitPicked
 	}
+	// A run has one moment. Every age in the answer and the journal's stamp are read off the same
+	// second, however long the account-directory builder takes.
+	moment := system.Now()
+	system.Now = func() int64 { return moment }
 	if invocation.VerdictProfile != "" {
 		return runVerdict(invocation, system)
 	}

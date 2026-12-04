@@ -185,3 +185,26 @@ func TestAJournalThatCannotBeWrittenChangesNoAnswer(t *testing.T) {
 		t.Errorf("with a journal that cannot be written the answer changed:\n got  %+v\n want %+v", got, want)
 	}
 }
+
+// TestTheJournalIsStampedWithTheSecondTheAnswerWasComputedAt runs a pick on a clock that moves
+// between reads. The line's stamp must be the second every age in its answer was measured from,
+// and not a later one.
+func TestTheJournalIsStampedWithTheSecondTheAnswerWasComputedAt(t *testing.T) {
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	var earlierReads int64
+	scene.clock = func() int64 {
+		secondOfThisRead := scene.moment + earlierReads
+		earlierReads++
+		return secondOfThisRead
+	}
+	scene.run("--dry-run", "--json")
+
+	lines := scene.journalLines(t)
+	if len(lines) != 1 {
+		t.Fatalf("one pick left %d journal lines", len(lines))
+	}
+	if stamp := journalEntryOf(t, lines[0])["at"]; stamp != float64(scene.moment) {
+		t.Errorf("the journal line is stamped %v, and the answer was computed at %d", stamp, scene.moment)
+	}
+}

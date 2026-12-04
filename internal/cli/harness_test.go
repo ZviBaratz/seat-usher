@@ -25,6 +25,8 @@ type scene struct {
 	// variables are the run's environment, and stdin its standard input.
 	variables map[string]string
 	stdin     string
+	// clock, when set, is read in place of moment: a clock that moves while the run reads it.
+	clock func() int64
 	// elapsed is what the run's stopwatch reads, or nil for a run with none.
 	elapsed func() time.Duration
 	// gitRuns counts how many times a run asked git about a directory.
@@ -62,6 +64,14 @@ func (s *scene) addBuilder(t *testing.T, script string) string {
 	return path
 }
 
+// now reads the scene's clock.
+func (s *scene) now() int64 {
+	if s.clock != nil {
+		return s.clock()
+	}
+	return s.moment
+}
+
 // run runs the command once on the scene.
 func (s *scene) run(arguments ...string) ownAnswer {
 	var stdout, stderr bytes.Buffer
@@ -74,7 +84,7 @@ func (s *scene) run(arguments ...string) ownAnswer {
 			return value, isSet
 		},
 		Environment:      []string{},
-		Now:              func() int64 { return s.moment },
+		Now:              s.now,
 		WorkingDirectory: s.home.Dir,
 		Program:          "seat-usher",
 		IsAlive:          func(string) bool { return false },

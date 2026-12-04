@@ -53,7 +53,7 @@ purpose. Each is pinned by a test, from both sides wherever the picker's side ca
 ## Development
 
 ```sh
-just check          # formatting, vet, unused code, tests
+just check          # formatting, vet, staticcheck, tests
 ```
 
 [docs/development.md](docs/development.md) has the rest, including how to run the side-by-side

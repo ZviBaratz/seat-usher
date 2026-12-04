@@ -6,9 +6,10 @@
 just check
 ```
 
-It runs what CI runs: `gofmt`, `go vet`, unused-code detection and the tests. Unused code is found by
-[staticcheck](https://staticcheck.dev) at the version the justfile pins. It is not a `go.mod` tool,
-because it needs a newer Go than this module's floor:
+It runs `gofmt`, `go vet`, [staticcheck](https://staticcheck.dev) and the tests. staticcheck runs
+twice: its default checks over everything, and then unused code with the tests left out, so that
+code only a test uses counts as unused. It is installed at the version the justfile pins. It is not a
+`go.mod` tool, because it needs a newer Go than this module's floor:
 
 ```sh
 go install honnef.co/go/tools/cmd/staticcheck@$(just --evaluate staticcheck_version)

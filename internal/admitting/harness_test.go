@@ -65,30 +65,6 @@ func (s *gateScene) agedSeat(t *testing.T, profile, usageCache string, ageSecond
 	return s
 }
 
-// with returns the scene with one more environment variable set.
-func (s *gateScene) with(name, value string) *gateScene {
-	copied := *s
-	copied.variables = map[string]string{name: value}
-	for existingName, existingValue := range s.variables {
-		if existingName != name {
-			copied.variables[existingName] = existingValue
-		}
-	}
-	return &copied
-}
-
-// withRate returns the scene with one more entry in the pool table's rate table.
-func (s *gateScene) withRate(key, rate string) *gateScene {
-	copied := *s
-	copied.rates = map[string]string{key: rate}
-	for existingKey, existingRate := range s.rates {
-		if existingKey != key {
-			copied.rates[existingKey] = existingRate
-		}
-	}
-	return &copied
-}
-
 // lookup reads the scene's environment variables.
 func (s *gateScene) lookup(name string) (string, bool) {
 	value, isSet := s.variables[name]

@@ -17,22 +17,24 @@ record_limit_seconds := "900"
 test:
     go test ./...
 
-# Report unused code.
-unused:
+# Run staticcheck twice: its default checks over everything, and then unused
+# code with the tests left out, so that code only a test uses counts as unused.
+staticcheck:
     #!/usr/bin/env bash
     set -euo pipefail
     if ! command -v staticcheck >/dev/null 2>&1; then
-        echo "just unused needs staticcheck {{staticcheck_version}}:" >&2
+        echo "just staticcheck needs staticcheck {{staticcheck_version}}:" >&2
         echo "    go install honnef.co/go/tools/cmd/staticcheck@{{staticcheck_version}}" >&2
         exit 1
     fi
+    staticcheck ./...
     staticcheck -checks U1000 -tests=false ./...
 
-# Everything CI runs: formatting, vet, unused code, tests.
+# The check CI runs: formatting, vet, staticcheck, tests.
 check:
     test -z "$(gofmt -l .)"
     go vet ./...
-    just unused
+    just staticcheck
     just test
 
 # Compare the Go code with the zsh picker on the same synthetic seats.

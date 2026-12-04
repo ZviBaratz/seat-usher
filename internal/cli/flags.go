@@ -161,8 +161,10 @@ func valueOptionNamed(name string) (valueOption, bool) {
 }
 
 // maxLaneLengthDigits is the most digits a lane's length may be written with. Every number that
-// short can be computed with; a longer one cannot be told from a wrapped one, and the gate must
-// never admit a lane on a length it could not read.
+// short is read whole; a longer one cannot be told from a wrapped one, and the gate must never
+// admit a lane on a length it could not read. A length that is read whole can still be too large
+// to multiply by a rate: that product wraps here exactly as it does in the picker, and
+// docs/parity.md lists it among what is kept.
 const maxLaneLengthDigits = 18
 
 // isPositiveWholeNumber reports whether text is nothing but digits, more than zero, and short

@@ -228,3 +228,20 @@ func TestAPlanTierWrittenAsTheWordForNoneIsNoTier(t *testing.T) {
 		}
 	}
 }
+
+// TestALaneWhoseProjectionWrapsIsAdmittedAsThePickerAdmitsIt pins a behaviour that is kept
+// although it looks wrong (docs/parity.md): a lane's length of 18 digits is read whole, its
+// product with the rate does not fit in 64 bits, and the wrapped projection is below every cap.
+func TestALaneWhoseProjectionWrapsIsAdmittedAsThePickerAdmitsIt(t *testing.T) {
+	const lengthWhoseProjectionWraps = "100000000000000000"
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	answer := scene.run("--profile", "a1", "--dry-run", "--json", "--gate",
+		"--model", sideModel, "--effort", sideEffort, "--est-minutes", lengthWhoseProjectionWraps)
+	gate := decoded(t, answer)["gate"].(map[string]any)
+	projected, isNumber := gate["projected"].(float64)
+	if answer.exitCode != 0 || gate["verdict"] != "allow" || !isNumber || projected >= 0 {
+		t.Errorf("exit %d, verdict %v, projected %v; want the lane admitted on a projection below zero",
+			answer.exitCode, gate["verdict"], gate["projected"])
+	}
+}

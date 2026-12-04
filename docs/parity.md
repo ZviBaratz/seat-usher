@@ -275,6 +275,11 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
   reported in the answer as it was written.
 - **The gate's reasons print a year without padding.** A reset in year 1 reads `1-01-01T00:00:00Z`,
   as the C library prints it. clauth writes no such instant.
+- **A projection too large for 64 bits wraps.** A rate and a lane's length of up to 18 digits are
+  each read whole, and their product can pass what the shell computes with, and so what this code
+  does. The projection is then whatever the wrapped number is. `--est-minutes 100000000000000000`
+  projects a figure below zero, which is under every cap, and the lane is admitted. No caller
+  writes such a length.
 - **A pick the gate refuses has still taken its turn in the ledger.** The pick is made first and the
   gate is asked about the seat it ended on, so the next pick sees a turn no session used. A pinned
   pick ranks nothing and takes no turn.

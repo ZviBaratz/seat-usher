@@ -53,7 +53,9 @@ from a fixture too, so a busy machine changes no answer.
 A comparison that cannot fail proves nothing. After changing a side-by-side test, copy the module,
 break a rule in the copy, and run the side-by-side there: it must fail, in the field that rule
 governs. The pick's comparison was last checked this way with eight rules broken at once, one in each
-part of the pick, and every one of them showed.
+part of the pick, and every one of them showed. The gate's comparisons were checked with fourteen
+rules broken one at a time, each in a copy of its own: breaking them together hides one rule behind
+another, because a refusal ends the gate's tests where it happens.
 
 ## Layout
 
@@ -65,6 +67,7 @@ part of the pick, and every one of them showed.
 | `internal/judge` | States the facts about one seat at one moment. Decides nothing. |
 | `internal/tuning` | Reads the `CLAUDE_PICK_*` environment knobs. |
 | `internal/ordering` | The ranker's posture: a seat's class, the verdict on its model's window, and its score. |
+| `internal/admitting` | The gate's posture: whether a headless lane may start on a seat, and what it would bill. |
 | `internal/holders` | Counts the live sessions on a seat, from this layer's pidfiles and clauth's live sessions. |
 | `internal/ledger` | The round-robin ledger and its lock, both shared with shells that still run the zsh picker. |
 | `internal/machine` | Reads the machine's load and swap, and says when a new session would thrash. |
@@ -74,5 +77,6 @@ part of the pick, and every one of them showed.
 | `internal/locktest` | Test support: holding the ledger lock from a second process. |
 
 Two postures read the same facts. The ranker (`ordering`) is tolerant: it believes an older reading and
-never turns missing data into a refusal. The gate, which comes later, is strict. Keeping the facts in
-one place and the two decisions apart is the point of the layout.
+never turns missing data into a refusal. The gate (`admitting`) is strict: it refuses what it cannot
+measure. Keeping the facts in one place and the two decisions apart is the point of the layout, and
+[postures.md](postures.md) lists every place the two differ on purpose, each with its evidence.

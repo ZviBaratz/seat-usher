@@ -53,6 +53,29 @@ The comparison itself is checked. A copy of the code with eight rules broken, on
 the pick, must fail the run, and each broken rule must show in the field it governs. A comparison
 that cannot fail proves nothing, so the check is repeated whenever the comparison changes.
 
+**The gate, side by side.** 189 seat shapes go through the picker's command, pinned to the seat
+with `--profile` and gated, and through `admitting.Decide`. They are the fixtures of the picker's own
+gate rows, the odd shapes measured on it since (a utilization below zero, a reset in year 1, a reading
+from the future), and a fixed sample of the cross product of what the gate reads. Each is asked about
+a Fable lane and an Opus lane, and seven of them are asked again under each of 59 settings: the
+cap, the rate and its table, the age limit, the spent line, the lane's length, and values written
+oddly (padded with zeros, signed, blank, a word). What is compared is the answer's state, reason, exit
+code and seat, and every key of its gate object: 13,447 fields in all, with no difference on 2026-12-04.
+
+Seventeen more picks are ranked and then gated, through the picker's command and through
+`policy.Pick` followed by `ApplyGate`: a seat the ranker admits and the gate refuses, a seat walled
+for the model that never reaches the gate, a seat that bills, a seat with no 5h limit, the unknown
+tier, the least-bad seat, the last resort, and a walled seat picked through `CLAUDE_PICK_SPENT_OK`.
+That is 232 more fields, with no difference.
+
+These comparisons are checked like the others, one rule at a time: fourteen rules of the gate were
+each broken in a copy of their own, and every copy failed, in the field its rule governs. The
+fourteen are the projection (one point high), the exemption of a 5h figure of exactly zero, a 5h
+window that has rolled, which of two tied walls is reported, the fetch stamp a lapse needs, spend
+disabled as a wall, what counts as a measured bill, the aggregate week's name in a reason, a lapsed
+week on a seat with no 5h limit, the blanking of a setting at fault, a window exactly at the spent
+line, the age limit, the seat cleared by a refusal, and the age of the pick's own reading.
+
 **The score** has its own run: a grid of about 13,600 points under nine settings of its weights, each
 scored by the picker's function and by this code.
 
@@ -61,11 +84,12 @@ it keeps this program out, and this program holding it keeps a zsh out.
 
 ## Where this code answers differently
 
-Ten inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an accident
-of the shell, and reproducing it would mean reproducing the accident.
-`TestDocumentedDifferencesFromTheReferencePicker` and `TestDocumentedDifferencesInThePick` pin each of
-the first eight rows from both sides on at least one input, so those cannot go stale without a test
-failing. The last two depend on the machine the picker runs on, and are pinned from this side only.
+Eleven inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an
+accident of the shell, and reproducing it would mean reproducing the accident.
+`TestDocumentedDifferencesFromTheReferencePicker`, `TestDocumentedDifferencesInThePick` and
+`TestDocumentedDifferencesInTheGate` pin each row but two from both sides on at least one input, so
+those cannot go stale without a test failing. The rows about the locale and the holder's pid depend on
+the machine the picker runs on, and are pinned from this side only.
 
 | Input | The picker | seat-usher |
 | --- | --- | --- |
@@ -78,6 +102,7 @@ failing. The last two depend on the machine the picker runs on, and are pinned f
 | Text the shell cannot evaluate in one of those knobs, such as `2x` | Each use fails in its own way. A comparison is false, so a threshold never applies. A score is empty. The tie-break chooses nobody, and the pick ends in "no usable account". A lock wait stops the shell with an error, and no pick comes back. | The knob falls back to its default. |
 | A ledger stamp that is not a whole number | The shell evaluates the text as arithmetic: a fraction is compared as one, and text it cannot evaluate never wins a tie. | The stamp reads as 0, which is "never picked". |
 | Seat names that the locale orders differently from their bytes, such as `a1` beside `a-10`, or mixed case | Sorted by the shell's locale. Under `en_US.UTF-8` that is `a1 A1 a-10`; under `C` it is `A1 a-10 a1`. | Always bytewise, the `C` order. |
+| A whole-number knob written with 19 digits or more | The shell truncates the number, says so on standard error, and computes with what is left. Twenty digits are a huge number: a threshold that never applies, a cap that admits every lane. Thirty overflow to below zero: a threshold that always applies, a cap that refuses every lane as a projection past it. | Not a number. The ranker's knob falls back to its default. The gate refuses as `gate-misconfigured`, naming the variable and the value, as it does for every setting it cannot use. |
 | A holder's pid with more digits than a process id has | The shell truncates the number and signals whatever id is left. | Not a pid: the holder is not counted, and its pidfile is pruned like any other that names no live process. |
 
 The picker already validates one knob, `CLAUDE_PICK_WEEK_SPENT`, and falls back to the default when it
@@ -93,6 +118,14 @@ Two more follow from the same cause and change no decision:
 
 - **Day and month names in a reset time** are the shell's locale's in the picker and English here.
 - **Dead pidfiles are pruned by a dry run** in both. It is today's behaviour, and it is kept.
+
+## Rows with nothing to port
+
+Seven rows of the picker's gate section test a failed decode of the per-model windows: the picker
+passes them between two of its functions as base64, and a jq that fails the decode must refuse the
+lane rather than lose a wall. This code reads the windows once, as values, and has no such layer. A
+malformed window is covered where it can still happen, in the reader: one bad element is one window,
+and never hides the ones listed after it.
 
 ## What is kept although it looks wrong
 
@@ -120,3 +153,12 @@ Parity cuts both ways. These are today's behaviour, so they are this program's:
   The kernel always writes two digits, so the picker never meets the case.
 - **A week exhausted only by the armed `CLAUDE_PICK_WEEK_EXHAUSTED` knob quotes a 5h reset.** The knob
   is inert at its default, and the picker's record keeps this as a known choice.
+- **A gated last resort is always refused as unmeasured.** The gate judges the figures the pick
+  published, and a last-resort seat was looked at by no pass, so it has none, however healthy its
+  cache is. The refusal says the seat "has no measured 5h window".
+- **A pinned seat is gated even when it is disabled or quarantined.** A pin overrides the ranking and
+  warns; the gate then judges the seat's reading like any other.
+- **Only the first setting at fault is named and blanked.** A second bad setting beside it is
+  reported in the answer as it was written.
+- **The gate's reasons print a year without padding.** A reset in year 1 reads `1-01-01T00:00:00Z`,
+  as the C library prints it. clauth writes no such instant.

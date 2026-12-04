@@ -74,6 +74,14 @@ func TestDocumentedDifferencesInThePick(t *testing.T) {
 			field: "class", wantReference: "eligible", wantHere: "least-bad",
 		},
 		{
+			// The shell truncates a number of twenty digits to a huge one and says so on standard
+			// error, so no seat is ever behind its 5h wall. Here a number that long is not usable, the
+			// threshold is its default, and a seat at 99% is behind it.
+			scenario: sideScenario{name: "a 5h threshold with more digits than the shell holds", seats: seatsOf(shapeWalledBare),
+				knobs: knob(tuning.FiveHourExhaustedVariable, "10000000000000000000")},
+			field: "class", wantReference: "eligible", wantHere: "least-bad",
+		},
+		{
 			// The shell's lock is handed the knob, cannot evaluate it, and the error ends the whole
 			// command: no pick comes back. Here the wait is its default.
 			scenario: sideScenario{name: "a lock wait the shell cannot evaluate", seats: twoRoomySeats,

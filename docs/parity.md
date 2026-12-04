@@ -129,6 +129,12 @@ file and in every other file of the seats' store, and the command is run every w
 string may appear on neither stream and in no journal line. The table's own canary rows are among the
 records, and the replay searches the journal each of them leaves too.
 
+**Speed.** The port had to be no slower than the picker. On 2026-12-04, alone on an 8-core laptop,
+each program answered the same requests on its own copy of two fixtures, 40 times each. A preview
+took the picker a median of 51 ms with one seat and 111 ms with six, and this command 2.0 ms and
+2.4 ms. A real pick, which writes the ledger and runs the account-directory builder (a stub here),
+took the picker 56 ms and 112 ms, and this command 2.9 ms and 3.0 ms.
+
 ## Where this code answers differently
 
 Eleven inputs, none of which clauth writes or a caller sets. In each, the picker's answer is an

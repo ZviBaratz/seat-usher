@@ -53,19 +53,27 @@ from a fixture too, so a busy machine changes no answer.
 A comparison that cannot fail proves nothing. After changing a side-by-side test, copy the module,
 break a rule in the copy, and run the side-by-side there: it must fail, in the field that rule
 governs. The pick's comparison was last checked this way with eight rules broken at once, one in each
-part of the pick, and every one of them showed. The gate's comparisons were checked with fourteen
+part of the pick, and every one of them showed. The gate's comparisons were checked with fifteen
 rules broken one at a time, each in a copy of its own: breaking them together hides one rule behind
 another, because a refusal ends the gate's tests where it happens.
 
-The command's tests were checked the same way on 2026-12-04, with 45 rules broken one at a time: in
+The command's tests were checked the same way on 2026-12-04, with 57 rules broken one at a time: in
 the flags, the exit codes, the JSON and its formatting, `--explain`, the pin, the builder, the tenant
-resolver and the owner parser. 44 copies failed. The 45th builds an account directory after a
-refusal, and changes nothing: a refusal has already cleared the seat there is to build for. The
-replay of the recorded answers alone, which is all a machine without the picker has, failed 30 of the
-45; the unit tests failed the other 14, so none of the 44 needs the picker to be caught. The resolver
-and the owner parser are not reached by any record, because no row of the picker's table routes a
-directory; they are pinned by their unit tests and, where the picker is at hand, by the side-by-side
+resolver, the owner parser, and the three things the command adds (a pick that builds no account
+directory, the verdict on one named seat, the caller's own resolution). 56 copies failed. The other
+one builds an account directory after a refusal, and changes nothing: a refusal has already cleared
+the seat there is to build for. The replay of the recorded answers alone, which is all a machine
+without the picker has, failed 30 of the 57; tests that need no picker failed the other 26, so none
+of the 56 needs the picker to be caught. The resolver, the owner parser and the three additions are
+not reached by any record, because no row of the picker's table routes a directory or uses an
+addition; they are pinned by their unit tests and, where the picker is at hand, by the side-by-side
 run.
+
+The posture tables in [postures.md](postures.md) compare nothing with the picker: each row states
+what the ranker and the gate say about one seat. They were checked the same way all the same, with
+19 rules of the two broken one at a time, and each had to fail the row it belongs to. Two of the 19
+keep a refusal's state and change only its cause, which is why every row whose gate refuses names
+the words of the refusal's reason.
 
 ## The recorded answers
 
@@ -137,6 +145,7 @@ skipped without a word: it is a record of answers and never part of one.
 | `internal/locktest` | Test support: holding the ledger lock from a second process. |
 
 Two postures read the same facts. The ranker (`ordering`) is tolerant: it believes an older reading and
-never turns missing data into a refusal. The gate (`admitting`) is strict: it refuses what it cannot
-measure. Keeping the facts in one place and the two decisions apart is the point of the layout, and
-[postures.md](postures.md) lists every place the two differ on purpose, each with its evidence.
+does not refuse a seat for what it could not read. The gate (`admitting`) is strict: it refuses what
+it cannot measure. Keeping the facts in one place and the two decisions apart is the point of the
+layout, and [postures.md](postures.md) lists the places the two differ and the places they must
+agree, each with its evidence.

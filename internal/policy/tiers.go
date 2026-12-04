@@ -2,6 +2,7 @@ package policy
 
 import (
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/ZviBaratz/seat-usher/internal/ledger"
@@ -42,10 +43,27 @@ func (p *picker) pickFromTiers() bool {
 	return true
 }
 
+// maxLockWaitSeconds is the longest wait a duration can hold, about 292 years.
+const maxLockWaitSeconds = math.MaxInt64 / int64(time.Second)
+
+// lockWait is the lock-wait knob's seconds as a duration. A wait longer than a duration can hold
+// is held at the longest one, and every negative wait is the same wait with no end. Multiplied
+// out as it stands, either would wrap into a wait of some other length.
+func lockWait(seconds int64) time.Duration {
+	switch {
+	case seconds < 0:
+		return -time.Second
+	case seconds > maxLockWaitSeconds:
+		return time.Duration(maxLockWaitSeconds) * time.Second
+	default:
+		return time.Duration(seconds) * time.Second
+	}
+}
+
 // lockLedger takes the ledger lock, or warns and goes on without it. The result may be nil, and
 // releasing nil is safe.
 func (p *picker) lockLedger() *ledger.Held {
-	held, err := p.ledger.Lock(time.Duration(p.knobs.LockWaitSeconds) * time.Second)
+	held, err := p.ledger.Lock(lockWait(p.knobs.LockWaitSeconds))
 	if err != nil {
 		p.warn(fmt.Sprintf("could not take the pick ledger lock within %ss — proceeding unlocked, so two launches in the same second may choose the same account", p.knobs.LockWaitText))
 		return nil

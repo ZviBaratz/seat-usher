@@ -1,0 +1,80 @@
+{
+  "name": "143-n5_cli",
+  "rows": [
+    {
+      "line": 3376,
+      "name": "cli: --explain shows none in the 5H column and says why"
+    },
+    {
+      "line": 3378,
+      "name": "cli: --json keeps the 5h figure and its reset null"
+    }
+  ],
+  "clock": 1796387226,
+  "arguments": [
+    "--dir",
+    "{{HOME}}",
+    "--dry-run",
+    "--explain",
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387225
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387225000,\"seven_day\":{\"utilization\":65.0,\"resets_at\":\"2026-12-07T00:27:05.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":50.0,\"resets_at\":\"2026-12-07T00:27:05.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387225
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": \"a1\",\n  \"tier\": \"Max\",\n  \"config_dir\": null,\n  \"score\": 14550,\n  \"class\": \"eligible\",\n  \"state\": \"picked\",\n  \"reason\": null,\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": null,\n    \"weekly\": 65,\n    \"cache_age_s\": 1,\n    \"spend\": \"disabled\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": \"2026-12-07T00:27:05Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "claude-pick: dir ~\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             eligible      none    65       1     0     14550  no 5h limit\n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  picked:  a1 (eligible, score 14550)\n",
+  "ledger_after": null
+}

@@ -1,0 +1,89 @@
+{
+  "name": "008-cli1",
+  "rows": [
+    {
+      "line": 1910,
+      "name": "--help is exit 0 and touches no account"
+    }
+  ],
+  "clock": 1796387172,
+  "arguments": [
+    "--help"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":10.0,\"resets_at\":\"2099-01-01T00:00:00.000000+00:00\"},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":60.0},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387171
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "Usage: claude-pick [--dir D] [--tenant T] [--profile P] [--strict] [--force]\n              [--json] [--explain] [--dry-run]\n              [--model M [--effort E]] [--gate --model M --effort E [--est-minutes N]]\n\n  --dir D       the directory to route for (default: $PWD)\n  --tenant T    pin the tenant; skips the resolver, not the ranking\n  --profile P   pin the account outright; no ranking at all\n  --strict      headless: refuse an exhausted pool instead of\n                proceeding on its least-bad member\n  --force       proceed past a machine ceiling that would refuse\n  --json        one object on stdout instead of the bare name\n  --explain     the per-candidate table, on stderr\n  --dry-run     do not write the ledger and do not build the\n                account dir (config_dir is then null)\n  --model M     rank past a seat whose own weekly window for M is\n                spent with no spend headroom (with or without --gate);\n                --effort is read by --gate only\n  --gate --model M --effort E [--est-minutes N]\n                refuse (exit 2) when the picked seat's projected 5h\n                use exceeds 95% (CLAUDE_PICK_GATE_MAX), or is unmeasured,\n                or its usage reading is older than 600 s\n                (CLAUDE_PICK_CACHE_MAX_AGE), or its 5h reset is\n                already past, absent or unreadable, or a live weekly\n                window governing the lane (the aggregate, or the\n                model's own) is at or past CLAUDE_PICK_WEEK_SPENT\n                (100%) with no spend headroom left, or on a Max seat\n                (spend disabled) (gate-spend-wall), or with spend\n                unknown, or such a window is undated or unreadable\n                (gate-unmeasured), or a tuning value does not parse\n                (never a silent default). A plan with no 5h limit (a\n                Max seat) skips the 5h tests and needs a weekly\n                window governing the lane instead\n\nExit: 0 picked · 2 refused (exhausted, or the gate) · 3 refused (machine)\n      4 unusable tenant table · 5 no profiles · 64 usage\n",
+  "stderr": "",
+  "ledger_after": null
+}

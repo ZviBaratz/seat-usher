@@ -1,0 +1,102 @@
+{
+  "name": "002-sp9",
+  "rows": [
+    {
+      "line": 1882,
+      "name": "...and --explain names the spill seats, engaged"
+    }
+  ],
+  "clock": 1796387170,
+  "arguments": [
+    "--dry-run",
+    "--tenant",
+    "t1",
+    "--explain"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387169
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":99.0,\"resets_at\":\"2099-02-01T00:00:00.000000+00:00\"},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387169
+    },
+    {
+      "path": ".clauth/profiles/s1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s1/credentials.json",
+      "modified": 1796387169
+    },
+    {
+      "path": ".clauth/profiles/s1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0},\"seven_day\":{\"utilization\":0.0}}\n",
+      "modified": 1796387169
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387170
+    },
+    {
+      "path": "tenants.zsh",
+      "content": "typeset -gA CLAUDE_TENANT_POOL CLAUDE_TENANT_SPILL\nCLAUDE_TENANT_POOL=( t1 \"a1\" )\nCLAUDE_TENANT_SPILL=( t1 \"s1\" )\n",
+      "modified": 1796387169
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {
+      "t1": "a1"
+    },
+    "spill": {
+      "t1": "s1"
+    },
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "pool_table_source": "typeset -gA CLAUDE_TENANT_POOL CLAUDE_TENANT_SPILL\nCLAUDE_TENANT_POOL=( t1 \"a1\" )\nCLAUDE_TENANT_SPILL=( t1 \"s1\" )\n",
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "s1\n",
+  "stderr": "claude-pick: dir {{WORK}}\n  tenant: t1\n  pool:   a1\n  spill:    s1 (engaged: every pool member is exhausted)\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             exhausted       99    40       1     0         -  5h window 99% used\n  s1             eligible         0     0       1     0     10000  \n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  warning: spilled to 's1': every member of pool 't1' is exhausted; its earliest reset is Sun 01 Feb 03:00 XXX\n  picked:  s1 (eligible, score 10000)\n",
+  "ledger_after": null
+}

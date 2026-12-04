@@ -1,0 +1,76 @@
+{
+  "name": "021-cli4e",
+  "rows": [
+    {
+      "line": 2014,
+      "name": "a successful pick prints no refusal line"
+    },
+    {
+      "line": 2015,
+      "name": "...and still prints the profile on stdout"
+    }
+  ],
+  "clock": 1796387177,
+  "arguments": [
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387176
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10.0}}\n",
+      "modified": 1796387176
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "a1\n",
+  "stderr": "",
+  "ledger_after": null
+}

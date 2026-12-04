@@ -1,0 +1,79 @@
+{
+  "name": "132-gw_agg_lapsed",
+  "rows": [
+    {
+      "line": 2956,
+      "name": "gate: a lapsed aggregate does not refuse"
+    }
+  ],
+  "clock": 1796387218,
+  "arguments": [
+    "--profile",
+    "a1",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "claude-opus-5",
+    "--effort",
+    "high"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387218
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":5.0,\"resets_at\":\"2026-12-04T13:26:58.000000+00:00\"},\"fetched_at\":1796387218000,\"seven_day\":{\"utilization\":100.0,\"resets_at\":\"2026-12-04T11:26:58.000000+00:00\"},\"weekly_scoped\":[],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387218
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": \"a1\",\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"picked\",\n  \"reason\": \"pinned with --profile\",\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"claude-opus-5\",\n  \"usage\": {\n    \"five_hour\": 5,\n    \"weekly\": null,\n    \"cache_age_s\": 0,\n    \"spend\": \"none\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2026-12-04T13:26:58Z\",\n    \"weekly\": \"2026-12-04T11:26:58Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"claude-opus-5\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": 62,\n    \"max\": 95,\n    \"cache_age_s\": 0,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": \"2026-12-04T13:26:58Z\",\n    \"model_window\": null,\n    \"bills_credits\": null,\n    \"spend\": \"none\",\n    \"verdict\": \"allow\"\n  },\n  \"warnings\": [],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

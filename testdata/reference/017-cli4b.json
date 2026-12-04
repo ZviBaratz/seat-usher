@@ -1,0 +1,74 @@
+{
+  "name": "017-cli4b",
+  "rows": [
+    {
+      "line": 1978,
+      "name": "an unusable tenant names itself too (exit 4)"
+    }
+  ],
+  "clock": 1796387175,
+  "arguments": [
+    "--dry-run",
+    "--tenant",
+    "nosuchtenant"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387175
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10.0}}\n",
+      "modified": 1796387175
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 4,
+  "stdout": "",
+  "stderr": "claude-pick: refused (bad-table) — tenant 'nosuchtenant' has no CLAUDE_TENANT_POOL entry — refusing to widen the pool to every account\n",
+  "ledger_after": null
+}

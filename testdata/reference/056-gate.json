@@ -1,0 +1,98 @@
+{
+  "name": "056-gate",
+  "rows": [
+    {
+      "line": 2361,
+      "name": "gate: 30% projects to 87 and allows"
+    },
+    {
+      "line": 2362,
+      "name": "gate: verdict allow"
+    }
+  ],
+  "clock": 1796387188,
+  "arguments": [
+    "--profile",
+    "g2",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "claude-fable-5-1",
+    "--effort",
+    "high",
+    "--est-minutes",
+    "30"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "UTC"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1/credentials.json",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g2/credentials.json",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387188
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": \"g2\",\n  \"tier\": \"Team\",\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"picked\",\n  \"reason\": \"pinned with --profile\",\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"claude-fable-5-1\",\n  \"usage\": {\n    \"five_hour\": 30,\n    \"weekly\": 10,\n    \"cache_age_s\": 0,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2099-01-01T00:00:00Z\",\n    \"weekly\": \"2099-01-06T00:00:00Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"claude-fable-5-1\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": 87,\n    \"max\": 95,\n    \"cache_age_s\": 0,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": \"2099-01-01T00:00:00Z\",\n    \"model_window\": null,\n    \"bills_credits\": false,\n    \"spend\": \"unknown\",\n    \"verdict\": \"allow\"\n  },\n  \"warnings\": [],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

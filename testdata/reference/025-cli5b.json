@@ -1,0 +1,82 @@
+{
+  "name": "025-cli5b",
+  "rows": [
+    {
+      "line": 2033,
+      "name": "pinning a spent account still succeeds"
+    },
+    {
+      "line": 2034,
+      "name": "...and names it on stdout regardless"
+    },
+    {
+      "line": 2035,
+      "name": "...but says on stderr that it is exhausted"
+    }
+  ],
+  "clock": 1796387178,
+  "arguments": [
+    "--dry-run",
+    "--profile",
+    "a1"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387177
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":99.0,\"resets_at\":\"2099-01-01T00:00:00.000000+00:00\"}}\n",
+      "modified": 1796387177
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "a1\n",
+  "stderr": "claude-pick: 'a1' is exhausted (5h window 99% used) — pinned anyway, as asked\n",
+  "ledger_after": null
+}

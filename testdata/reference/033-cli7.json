@@ -1,0 +1,81 @@
+{
+  "name": "033-cli7",
+  "rows": [
+    {
+      "line": 2108,
+      "name": "...and null in the JSON, never the word"
+    },
+    {
+      "line": 2110,
+      "name": "...for every machine field"
+    }
+  ],
+  "clock": 1796387180,
+  "arguments": [
+    "--dry-run",
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387180
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10.0}}\n",
+      "modified": 1796387180
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387180
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": \"a1\",\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": 9000,\n  \"class\": \"eligible\",\n  \"state\": \"picked\",\n  \"reason\": null,\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": 10,\n    \"weekly\": null,\n    \"cache_age_s\": 0,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

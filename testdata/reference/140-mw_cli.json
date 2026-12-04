@@ -1,0 +1,94 @@
+{
+  "name": "140-mw_cli",
+  "rows": [
+    {
+      "line": 3289,
+      "name": "cli: --explain names the model it ranked for"
+    }
+  ],
+  "clock": 1796387224,
+  "arguments": [
+    "--dir",
+    "{{HOME}}",
+    "--dry-run",
+    "--explain",
+    "--model",
+    "fable"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":23.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387223
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "b2\n",
+  "stderr": "claude-pick: dir ~\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  model:  fable\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             exhausted        0    40       2     0         -  7d fable window 100% used and no spend headroom\n  b2             eligible        40    40       2     0     16230  \n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  picked:  b2 (eligible, score 16230)\n",
+  "ledger_after": null
+}

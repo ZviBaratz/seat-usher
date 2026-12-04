@@ -1,0 +1,262 @@
+{
+  "name": "083-gate",
+  "rows": [
+    {
+      "line": 2544,
+      "name": "gate: a 0% reading with an UNPARSEABLE resets_at allows"
+    }
+  ],
+  "clock": 1796387197,
+  "arguments": [
+    "--profile",
+    "z0u",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "claude-fable-5-1",
+    "--effort",
+    "high",
+    "--est-minutes",
+    "30"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "UTC"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1/credentials.json",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g2/credentials.json",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g3",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g3/credentials.json",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g3/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":50,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g4",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g4/credentials.json",
+      "modified": 1796387189
+    },
+    {
+      "path": ".clauth/profiles/rf",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/rf/credentials.json",
+      "modified": 1796387195
+    },
+    {
+      "path": ".clauth/profiles/rf/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387195
+    },
+    {
+      "path": ".clauth/profiles/rn",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/rn/credentials.json",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/rn/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/rp",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/rp/credentials.json",
+      "modified": 1796387195
+    },
+    {
+      "path": ".clauth/profiles/rp/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2000-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387195
+    },
+    {
+      "path": ".clauth/profiles/ru",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/ru/credentials.json",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/ru/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"not a timestamp\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/s30",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30/credentials.json",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796376390
+    },
+    {
+      "path": ".clauth/profiles/s30f",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30f/credentials.json",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30f/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30m",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30m/credentials.json",
+      "modified": 1796387191
+    },
+    {
+      "path": ".clauth/profiles/s30m/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796386891
+    },
+    {
+      "path": ".clauth/profiles/v10",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/v10/credentials.json",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v10/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v30",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/v30/credentials.json",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v30/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/z0",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/z0/credentials.json",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/z0/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387196
+    },
+    {
+      "path": ".clauth/profiles/z0u",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/z0u/credentials.json",
+      "modified": 1796387197
+    },
+    {
+      "path": ".clauth/profiles/z0u/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0,\"resets_at\":\"not a timestamp\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387197
+    },
+    {
+      "path": ".config",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": \"z0u\",\n  \"tier\": \"Team\",\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"picked\",\n  \"reason\": \"pinned with --profile\",\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"claude-fable-5-1\",\n  \"usage\": {\n    \"five_hour\": 0,\n    \"weekly\": 10,\n    \"cache_age_s\": 0,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": \"2099-01-06T00:00:00Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"claude-fable-5-1\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": 57,\n    \"max\": 95,\n    \"cache_age_s\": 0,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": null,\n    \"model_window\": null,\n    \"bills_credits\": false,\n    \"spend\": \"unknown\",\n    \"verdict\": \"allow\"\n  },\n  \"warnings\": [],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

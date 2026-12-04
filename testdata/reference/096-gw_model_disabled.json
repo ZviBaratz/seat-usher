@@ -1,0 +1,107 @@
+{
+  "name": "096-gw_model_disabled",
+  "rows": [
+    {
+      "line": 2697,
+      "name": "gate/model: a Max seat (spend disabled) on a live spent window is a measured wall"
+    },
+    {
+      "line": 2699,
+      "name": "...with exit 2"
+    },
+    {
+      "line": 2700,
+      "name": "...and no profile is named beside the refusal"
+    },
+    {
+      "line": 2701,
+      "name": "...the reason naming the Max-seat case"
+    },
+    {
+      "line": 2702,
+      "name": "...and the spent window"
+    },
+    {
+      "line": 2703,
+      "name": "...and bills_credits is null on the refusal"
+    },
+    {
+      "line": 2704,
+      "name": "...reporting the spend state that decided it"
+    },
+    {
+      "line": 2705,
+      "name": "...on a LIVE window"
+    }
+  ],
+  "clock": 1796387202,
+  "arguments": [
+    "--profile",
+    "a1",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "claude-fable-5-1",
+    "--effort",
+    "high"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387202
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":5.0,\"resets_at\":\"2026-12-04T13:26:42.000000+00:00\"},\"fetched_at\":1796387202000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:26:42.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:26:39.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":60.0,\"limit\":50.0}}\n",
+      "modified": 1796387202
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 2,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": null,\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"gate-spend-wall\",\n  \"reason\": \"a1's 7d fable window is 100% used (resets 2026-12-07T00:26:39Z), at or past CLAUDE_PICK_WEEK_SPENT=100%, and the seat has no spend limit configured (a Max seat, $60 of $50 with spend disabled) and a spent per-model window is MEASURED to refuse its model (2026-12-02)\",\n  \"exit_code\": 2,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"claude-fable-5-1\",\n  \"usage\": {\n    \"five_hour\": 5,\n    \"weekly\": 40,\n    \"cache_age_s\": 0,\n    \"spend\": \"disabled\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 100,\n      \"resets_at\": \"2026-12-07T00:26:39Z\",\n      \"state\": \"live\"\n    }\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2026-12-04T13:26:42Z\",\n    \"weekly\": \"2026-12-07T00:26:42Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"claude-fable-5-1\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": 62,\n    \"max\": 95,\n    \"cache_age_s\": 0,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": \"2026-12-04T13:26:42Z\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 100,\n      \"resets_at\": \"2026-12-07T00:26:39Z\",\n      \"state\": \"live\"\n    },\n    \"bills_credits\": null,\n    \"spend\": \"disabled\",\n    \"verdict\": \"refuse\"\n  },\n  \"warnings\": [\n    \"'a1' is exhausted: 7d fable window 100% used and no spend limit configured\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"a1\",\n      \"class\": \"pinned\",\n      \"why\": null,\n      \"five_hour\": 5,\n      \"weekly\": 40,\n      \"holders\": 0,\n      \"score\": null\n    }\n  ]\n}\n",
+  "stderr": "claude-pick: 'a1' is exhausted (7d fable window 100% used and no spend limit configured) — pinned anyway, as asked\n",
+  "ledger_after": null
+}

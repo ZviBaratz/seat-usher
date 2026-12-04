@@ -1,0 +1,64 @@
+{
+  "name": "020-cli4d",
+  "rows": [
+    {
+      "line": 2004,
+      "name": "--json carries it in the object, so no stderr line either"
+    },
+    {
+      "line": 2006,
+      "name": "...and the object still carries the reason"
+    }
+  ],
+  "clock": 1796387176,
+  "arguments": [
+    "--dry-run",
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 5,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": null,\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": null,\n  \"state\": \"no-profiles\",\n  \"reason\": \"no clauth profile has a credential — 'clauth login <name>'\",\n  \"exit_code\": 5,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": null,\n    \"weekly\": null,\n    \"cache_age_s\": null,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

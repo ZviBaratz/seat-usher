@@ -1,0 +1,98 @@
+{
+  "name": "003-sp9b",
+  "rows": [
+    {
+      "line": 1888,
+      "name": "...and false when it did not"
+    }
+  ],
+  "clock": 1796387171,
+  "arguments": [
+    "--dry-run",
+    "--tenant",
+    "t1",
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387170
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0},\"seven_day\":{\"utilization\":0.0}}\n",
+      "modified": 1796387170
+    },
+    {
+      "path": ".clauth/profiles/s1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s1/credentials.json",
+      "modified": 1796387170
+    },
+    {
+      "path": ".clauth/profiles/s1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0},\"seven_day\":{\"utilization\":0.0}}\n",
+      "modified": 1796387170
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": "tenants.zsh",
+      "content": "typeset -gA CLAUDE_TENANT_POOL CLAUDE_TENANT_SPILL\nCLAUDE_TENANT_POOL=( t1 \"a1\" )\nCLAUDE_TENANT_SPILL=( t1 \"s1\" )\n",
+      "modified": 1796387170
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {
+      "t1": "a1"
+    },
+    "spill": {
+      "t1": "s1"
+    },
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "pool_table_source": "typeset -gA CLAUDE_TENANT_POOL CLAUDE_TENANT_SPILL\nCLAUDE_TENANT_POOL=( t1 \"a1\" )\nCLAUDE_TENANT_SPILL=( t1 \"s1\" )\n",
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": \"t1\",\n  \"tenant_state\": null,\n  \"profile\": \"a1\",\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": 10000,\n  \"class\": \"eligible\",\n  \"state\": \"picked\",\n  \"reason\": null,\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": 0,\n    \"weekly\": 0,\n    \"cache_age_s\": 1,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

@@ -1,0 +1,1 @@
+check() { local verdict=fail; [[ "$2" == "$3" ]] && verdict=pass; printf '%s\t%s\t%s\t%s\n' "${BASH_LINENO[0]}" "$(cat '@LAST@' 2>/dev/null || echo 0)" "$verdict" "$1" >> '@ROWS@'; if [[ "$2" == "$3" ]]; then ok "$1"; else bad "$1 — expected '$3', got '$2'"; fi; }

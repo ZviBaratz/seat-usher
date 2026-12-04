@@ -1,0 +1,67 @@
+{
+  "name": "016-cli4",
+  "rows": [
+    {
+      "line": 1958,
+      "name": "no registered profile is exit 5"
+    },
+    {
+      "line": 1970,
+      "name": "...and says so on stderr rather than exiting silently"
+    },
+    {
+      "line": 1972,
+      "name": "...naming the remedy the picker recorded"
+    }
+  ],
+  "clock": 1796387175,
+  "arguments": [
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 5,
+  "stdout": "",
+  "stderr": "claude-pick: refused (no-profiles) — no clauth profile has a credential — 'clauth login <name>'\n",
+  "ledger_after": null
+}

@@ -1,0 +1,120 @@
+{
+  "name": "053-can4",
+  "rows": [
+    {
+      "line": 2303,
+      "name": "a quarantine reason printed out of profiles.toml carries nothing else"
+    }
+  ],
+  "clock": 1796387187,
+  "arguments": [
+    "--dry-run",
+    "--explain"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/live_sessions",
+      "directory": true
+    },
+    {
+      "path": ".clauth/live_sessions/s.json",
+      "content": "{\"current_member\":\"a1\",\"pid\":1,\"canary\":\"{{CANARY}}\"}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/config.toml",
+      "content": "disabled = false\napi_key = \"{{CANARY_VALUE}}\"\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\n  \"plan\": {\n    \"tier\": \"Team\"\n  },\n  \"five_hour\": {\n    \"utilization\": 10.0\n  },\n  \"canary\": \"{{CANARY}}\"\n}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/config.toml",
+      "content": "disabled = false\napi_key = \"{{CANARY_VALUE}}\"\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\n  \"plan\": {\n    \"tier\": \"Team\"\n  },\n  \"five_hour\": {\n    \"utilization\": 10.0\n  },\n  \"canary\": \"{{CANARY}}\"\n}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles.toml",
+      "content": "active_profile = \"b2\"\nauth_broken = [\n  \"a1\",\n]\napi_key = \"{{CANARY_VALUE}}\"\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/status.json",
+      "content": "{\"active_profile\":\"a1\",\"canary\":\"{{CANARY}}\"}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger",
+      "content": "a1\t1\n{{CANARY}}\n",
+      "modified": 1796387187
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 0,
+  "stdout": "b2\n",
+  "stderr": "claude-pick: dir {{WORK}}\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             excluded        10 unknown       0     0         -  auth broken — clauth login a1\n  b2             eligible        10 unknown       0     0      9000  \n  skipped: a1 (auth broken — clauth login a1)\n  machine: load unknown on unknown threads, swap unknown\n  picked:  b2 (eligible, score 9000)\n",
+  "ledger_after": "a1\t1\n{{CANARY}}\n"
+}

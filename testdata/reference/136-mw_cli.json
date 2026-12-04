@@ -1,0 +1,104 @@
+{
+  "name": "136-mw_cli",
+  "rows": [
+    {
+      "line": 3277,
+      "name": "cli: --model fable picks the seat not walled for it"
+    },
+    {
+      "line": 3278,
+      "name": "cli: ...and reports the model it ranked for"
+    },
+    {
+      "line": 3279,
+      "name": "cli: ...and the picked seat's model window"
+    },
+    {
+      "line": 3280,
+      "name": "cli: ...whose reset is RFC 3339 UTC"
+    }
+  ],
+  "clock": 1796387223,
+  "arguments": [
+    "--dir",
+    "{{HOME}}",
+    "--json",
+    "--dry-run",
+    "--model",
+    "fable",
+    "--effort",
+    "xhigh"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":23.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": \"b2\",\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": 16230,\n  \"class\": \"eligible\",\n  \"state\": \"picked\",\n  \"reason\": null,\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"fable\",\n  \"usage\": {\n    \"five_hour\": 40,\n    \"weekly\": 40,\n    \"cache_age_s\": 1,\n    \"spend\": \"none\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 23,\n      \"resets_at\": \"2026-12-07T00:27:02Z\",\n      \"state\": \"live\"\n    }\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2026-12-04T13:27:02Z\",\n    \"weekly\": \"2026-12-07T00:27:02Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"a1\",\n      \"class\": \"exhausted\",\n      \"why\": \"7d fable window 100% used and no spend headroom\",\n      \"five_hour\": 0,\n      \"weekly\": 40,\n      \"holders\": 0,\n      \"score\": null\n    }\n  ]\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

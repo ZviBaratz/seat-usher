@@ -9,6 +9,10 @@ staticcheck_version := "2026.2.1"
 side_by_side_tasks_max := "256"
 side_by_side_limit_seconds := "600"
 
+# How long recording the picker's answers may take. The picker's table runs in
+# about 80 seconds.
+record_limit_seconds := "900"
+
 # Run the tests.
 test:
     go test ./...
@@ -39,3 +43,13 @@ side-by-side DOTFILES:
     SEAT_USHER_REFERENCE_DOTFILES="{{DOTFILES}}" systemd-run --user --scope --quiet --slice-inherit \
         -p TasksMax={{side_by_side_tasks_max}} -p RuntimeMaxSec={{side_by_side_limit_seconds}} \
         go test -count=1 ./...
+
+# Record the picker's answers to its own command-level cases, for the replay
+# that runs without the picker. DOTFILES is the root of a checkout that holds
+# the picker and its test table. It runs the whole table once, under the same
+# ceiling, and replaces testdata/reference only if every row of it passes.
+record DOTFILES:
+    SEAT_USHER_REFERENCE_DOTFILES="{{DOTFILES}}" SEAT_USHER_RECORD_INTO="{{justfile_directory()}}/testdata/reference" \
+        systemd-run --user --scope --quiet --slice-inherit \
+        -p TasksMax={{side_by_side_tasks_max}} -p RuntimeMaxSec={{record_limit_seconds}} \
+        go test -count=1 -timeout {{record_limit_seconds}}s -run TestRecordTheCommandCases -v ./internal/reference

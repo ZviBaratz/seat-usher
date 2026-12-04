@@ -1,0 +1,77 @@
+{
+  "name": "018-cli4c",
+  "rows": [
+    {
+      "line": 1991,
+      "name": "an exhausted pool keeps its block and gains no second line"
+    },
+    {
+      "line": 1993,
+      "name": "...the block itself is still there"
+    }
+  ],
+  "clock": 1796387176,
+  "arguments": [
+    "--dry-run",
+    "--strict"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387175
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":99.0}}\n",
+      "modified": 1796387175
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "claude-pick: refused — the account pool exhausted (no reset time is known for any member)\n        a1  5h 99% · 7d unknown (reset time unknown)\n        --profile <p> to override.\n",
+  "ledger_after": null
+}

@@ -1,0 +1,102 @@
+{
+  "name": "035-cli9",
+  "rows": [
+    {
+      "line": 2134,
+      "name": "an exit-5 refusal reports the machine too"
+    },
+    {
+      "line": 2136,
+      "name": "...and no credential outranks the ceiling too: exit 5, not 3"
+    }
+  ],
+  "clock": 1796387181,
+  "arguments": [
+    "--strict",
+    "--dry-run",
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_LOAD_MAX": "200",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [
+    {
+      "path": "proc",
+      "directory": true
+    },
+    {
+      "path": "proc/loadavg",
+      "content": "24.00 1.00 1.00 1/1 1\n",
+      "modified": 1796387180
+    },
+    {
+      "path": "proc/meminfo",
+      "content": "MemTotal:       1 kB\nSwapTotal: 8000000 kB\nSwapFree:  4000000 kB\n",
+      "modified": 1796387180
+    },
+    {
+      "path": "sys",
+      "directory": true
+    },
+    {
+      "path": "sys/devices",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system/cpu",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system/cpu/online",
+      "content": "0-7\n",
+      "modified": 1796387180
+    }
+  ],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 5,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": null,\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": null,\n  \"state\": \"no-profiles\",\n  \"reason\": \"no clauth profile has a credential — 'clauth login <name>'\",\n  \"exit_code\": 5,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": null,\n    \"weekly\": null,\n    \"cache_age_s\": null,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": 24.00,\n    \"ncpu\": 8,\n    \"swap_used_pct\": 50\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"machine: load 24.00 on 8 threads (3.0x) — a new session will thrash\",\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "",
+  "ledger_after": null
+}

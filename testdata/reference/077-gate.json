@@ -1,0 +1,182 @@
+{
+  "name": "077-gate",
+  "rows": [
+    {
+      "line": 2494,
+      "name": "gate: ...in the --est-minutes=0 spelling too"
+    }
+  ],
+  "clock": 1796387195,
+  "arguments": [
+    "--profile",
+    "v10",
+    "--dry-run",
+    "--gate",
+    "--model",
+    "a",
+    "--effort",
+    "b",
+    "--est-minutes=0"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "UTC"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g1/credentials.json",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387187
+    },
+    {
+      "path": ".clauth/profiles/g2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g2/credentials.json",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g3",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g3/credentials.json",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g3/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":50,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387188
+    },
+    {
+      "path": ".clauth/profiles/g4",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/g4/credentials.json",
+      "modified": 1796387189
+    },
+    {
+      "path": ".clauth/profiles/s30",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30/credentials.json",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796376390
+    },
+    {
+      "path": ".clauth/profiles/s30f",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30f/credentials.json",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30f/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387190
+    },
+    {
+      "path": ".clauth/profiles/s30m",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/s30m/credentials.json",
+      "modified": 1796387191
+    },
+    {
+      "path": ".clauth/profiles/s30m/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796386891
+    },
+    {
+      "path": ".clauth/profiles/v10",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/v10/credentials.json",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v10/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v30",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/v30/credentials.json",
+      "modified": 1796387192
+    },
+    {
+      "path": ".clauth/profiles/v30/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":30,\"resets_at\":\"2099-01-01T00:00:00Z\"},\"seven_day\":{\"utilization\":10,\"resets_at\":\"2099-01-06T00:00:00Z\"},\"plan\":{\"tier\":\"Team\"}}\n",
+      "modified": 1796387192
+    },
+    {
+      "path": ".config",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 64,
+  "stdout": "",
+  "stderr": "claude-pick: --est-minutes needs a positive integer (got '0')\nUsage: claude-pick [--dir D] [--tenant T] [--profile P] [--strict] [--force]\n              [--json] [--explain] [--dry-run]\n              [--model M [--effort E]] [--gate --model M --effort E [--est-minutes N]]\n\n  --dir D       the directory to route for (default: $PWD)\n  --tenant T    pin the tenant; skips the resolver, not the ranking\n  --profile P   pin the account outright; no ranking at all\n  --strict      headless: refuse an exhausted pool instead of\n                proceeding on its least-bad member\n  --force       proceed past a machine ceiling that would refuse\n  --json        one object on stdout instead of the bare name\n  --explain     the per-candidate table, on stderr\n  --dry-run     do not write the ledger and do not build the\n                account dir (config_dir is then null)\n  --model M     rank past a seat whose own weekly window for M is\n                spent with no spend headroom (with or without --gate);\n                --effort is read by --gate only\n  --gate --model M --effort E [--est-minutes N]\n                refuse (exit 2) when the picked seat's projected 5h\n                use exceeds 95% (CLAUDE_PICK_GATE_MAX), or is unmeasured,\n                or its usage reading is older than 600 s\n                (CLAUDE_PICK_CACHE_MAX_AGE), or its 5h reset is\n                already past, absent or unreadable, or a live weekly\n                window governing the lane (the aggregate, or the\n                model's own) is at or past CLAUDE_PICK_WEEK_SPENT\n                (100%) with no spend headroom left, or on a Max seat\n                (spend disabled) (gate-spend-wall), or with spend\n                unknown, or such a window is undated or unreadable\n                (gate-unmeasured), or a tuning value does not parse\n                (never a silent default). A plan with no 5h limit (a\n                Max seat) skips the 5h tests and needs a weekly\n                window governing the lane instead\n\nExit: 0 picked · 2 refused (exhausted, or the gate) · 3 refused (machine)\n      4 unusable tenant table · 5 no profiles · 64 usage\n",
+  "ledger_after": null
+}

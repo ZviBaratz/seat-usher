@@ -1,0 +1,89 @@
+{
+  "name": "010-cli1",
+  "rows": [
+    {
+      "line": 1920,
+      "name": "...and a REAL run reports the dir it built"
+    }
+  ],
+  "clock": 1796387173,
+  "arguments": [
+    "--json"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":10.0,\"resets_at\":\"2099-01-01T00:00:00.000000+00:00\"},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":60.0},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387171
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": \"a1\",\n  \"tier\": \"Team\",\n  \"config_dir\": \"/fixture/account-dirs/a1\",\n  \"score\": 9000,\n  \"class\": \"eligible\",\n  \"state\": \"picked\",\n  \"reason\": null,\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": null,\n  \"usage\": {\n    \"five_hour\": 10,\n    \"weekly\": 40,\n    \"cache_age_s\": 2,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2099-01-01T00:00:00Z\",\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"b2\",\n      \"class\": \"eligible\",\n      \"why\": null,\n      \"five_hour\": 60,\n      \"weekly\": 40,\n      \"holders\": 0,\n      \"score\": 4000\n    }\n  ]\n}\n",
+  "stderr": "",
+  "ledger_after": "a1\t1796387173\n"
+}

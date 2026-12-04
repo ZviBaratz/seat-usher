@@ -1,0 +1,98 @@
+{
+  "name": "141-mw_cli",
+  "rows": [
+    {
+      "line": 3291,
+      "name": "cli: a pinned seat walled for the model is warned about, not refused"
+    },
+    {
+      "line": 3293,
+      "name": "cli: ...and its model window is reported"
+    }
+  ],
+  "clock": 1796387225,
+  "arguments": [
+    "--profile",
+    "a1",
+    "--dry-run",
+    "--json",
+    "--model",
+    "fable"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":0.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387222
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":40.0,\"resets_at\":\"2026-12-04T13:27:02.000000+00:00\"},\"fetched_at\":1796387222000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":23.0,\"resets_at\":\"2026-12-07T00:27:02.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387222
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger.lock",
+      "modified": 1796387223
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": \"a1\",\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"picked\",\n  \"reason\": \"pinned with --profile\",\n  \"exit_code\": 0,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"fable\",\n  \"usage\": {\n    \"five_hour\": 0,\n    \"weekly\": 40,\n    \"cache_age_s\": 3,\n    \"spend\": \"none\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 100,\n      \"resets_at\": \"2026-12-07T00:27:02Z\",\n      \"state\": \"live\"\n    }\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2026-12-04T13:27:02Z\",\n    \"weekly\": \"2026-12-07T00:27:02Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"'a1' is exhausted: 7d fable window 100% used and no spend headroom\"\n  ],\n  \"notes\": [],\n  \"skipped\": []\n}\n",
+  "stderr": "claude-pick: 'a1' is exhausted (7d fable window 100% used and no spend headroom) — pinned anyway, as asked\n",
+  "ledger_after": null
+}

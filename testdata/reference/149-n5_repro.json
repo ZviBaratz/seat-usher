@@ -1,0 +1,96 @@
+{
+  "name": "149-n5_repro",
+  "rows": [
+    {
+      "line": 3444,
+      "name": "repro: a pool of Max seats all walled for fable exits 2"
+    },
+    {
+      "line": 3445,
+      "name": "...naming both walls and the earliest reset"
+    }
+  ],
+  "clock": 1796387228,
+  "arguments": [
+    "--dir",
+    "{{HOME}}",
+    "--json",
+    "--dry-run",
+    "--model",
+    "fable",
+    "--effort",
+    "xhigh"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387228
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387228000,\"seven_day\":{\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:08.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":92.0,\"resets_at\":\"2026-12-07T00:27:08.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387228
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387228
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387228000,\"seven_day\":{\"utilization\":65.0,\"resets_at\":\"2026-12-07T00:27:08.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:08.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387228
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 2,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": \"none\",\n  \"profile\": null,\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": null,\n  \"state\": \"exhausted\",\n  \"reason\": \"every member of the account pool is walled for fable — its 7d fable window or its whole week is spent with no spend headroom (earliest reset Mon 07 Dec 03:27 XXX, on a1)\",\n  \"exit_code\": 2,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"fable\",\n  \"usage\": {\n    \"five_hour\": null,\n    \"weekly\": null,\n    \"cache_age_s\": null,\n    \"spend\": \"unknown\",\n    \"model_window\": null\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": null\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": null,\n  \"warnings\": [\n    \"clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"a1\",\n      \"class\": \"exhausted\",\n      \"why\": \"weekly window 100% used and no spend limit configured\",\n      \"five_hour\": null,\n      \"weekly\": 100,\n      \"holders\": 0,\n      \"score\": null\n    },\n    {\n      \"profile\": \"b2\",\n      \"class\": \"exhausted\",\n      \"why\": \"7d fable window 100% used and no spend limit configured\",\n      \"five_hour\": null,\n      \"weekly\": 65,\n      \"holders\": 0,\n      \"score\": null\n    }\n  ]\n}\n",
+  "stderr": "claude-pick: refused — every account in the account pool is walled for fable (earliest reset Mon 07 Dec 03:27 XXX, on a1)\n        a1  no 5h limit · 7d 100% (resets Mon 07 Dec 03:27 XXX)\n        b2  no 5h limit · 7d 65% · 7d fable 100% (resets Mon 07 Dec 03:27 XXX)\n        A seat behind its fable window refuses fable only; a seat spent for the week refuses every model.\n        Doors: another --model · claude-as <profile> · CLAUDE_PICK_SPENT_OK=1 (start it anyway)\n",
+  "ledger_after": null
+}

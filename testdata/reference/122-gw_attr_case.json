@@ -1,0 +1,79 @@
+{
+  "name": "122-gw_attr_case",
+  "rows": [
+    {
+      "line": 2873,
+      "name": "attribution: '7d fable' governs 'Fable' (case-insensitive)"
+    }
+  ],
+  "clock": 1796387214,
+  "arguments": [
+    "--profile",
+    "a1",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "Fable",
+    "--effort",
+    "high"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387214
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":5.0,\"resets_at\":\"2026-12-04T13:26:54.000000+00:00\"},\"fetched_at\":1796387214000,\"seven_day\":{\"utilization\":40.0,\"resets_at\":\"2026-12-07T00:26:54.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:26:39.000000+00:00\"}],\"spend\":{\"enabled\":true,\"used\":275.23,\"limit\":275.0}}\n",
+      "modified": 1796387214
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 2,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": null,\n  \"tier\": null,\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"gate-spend-wall\",\n  \"reason\": \"a1's 7d fable window is 100% used (resets 2026-12-07T00:26:39Z), at or past CLAUDE_PICK_WEEK_SPENT=100%, and the seat has no spend headroom left ($275.23 of $275)\",\n  \"exit_code\": 2,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"Fable\",\n  \"usage\": {\n    \"five_hour\": 5,\n    \"weekly\": 40,\n    \"cache_age_s\": 0,\n    \"spend\": \"none\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 100,\n      \"resets_at\": \"2026-12-07T00:26:39Z\",\n      \"state\": \"live\"\n    }\n  },\n  \"resets_at\": {\n    \"five_hour\": \"2026-12-04T13:26:54Z\",\n    \"weekly\": \"2026-12-07T00:26:54Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"Fable\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": 62,\n    \"max\": 95,\n    \"cache_age_s\": 0,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": \"2026-12-04T13:26:54Z\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 100,\n      \"resets_at\": \"2026-12-07T00:26:39Z\",\n      \"state\": \"live\"\n    },\n    \"bills_credits\": null,\n    \"spend\": \"none\",\n    \"verdict\": \"refuse\"\n  },\n  \"warnings\": [\n    \"'a1' is exhausted: 7d fable window 100% used and no spend headroom\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"a1\",\n      \"class\": \"pinned\",\n      \"why\": null,\n      \"five_hour\": 5,\n      \"weekly\": 40,\n      \"holders\": 0,\n      \"score\": null\n    }\n  ]\n}\n",
+  "stderr": "claude-pick: 'a1' is exhausted (7d fable window 100% used and no spend headroom) — pinned anyway, as asked\n",
+  "ledger_after": null
+}

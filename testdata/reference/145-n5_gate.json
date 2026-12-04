@@ -1,0 +1,105 @@
+{
+  "name": "145-n5_gate",
+  "rows": [
+    {
+      "line": 3392,
+      "name": "gate: ...but a spent week on it is the measured weekly wall"
+    }
+  ],
+  "clock": 1796387227,
+  "arguments": [
+    "--profile",
+    "a2",
+    "--dry-run",
+    "--json",
+    "--gate",
+    "--model",
+    "claude-fable-5-1",
+    "--effort",
+    "high"
+  ],
+  "environment": {
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387226
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387226000,\"seven_day\":{\"utilization\":65.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":50.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387226
+    },
+    {
+      "path": ".clauth/profiles/a2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a2/credentials.json",
+      "modified": 1796387226
+    },
+    {
+      "path": ".clauth/profiles/a2/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387226000,\"seven_day\":{\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":50.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387226
+    },
+    {
+      "path": ".clauth/profiles/a3",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a3/credentials.json",
+      "modified": 1796387226
+    },
+    {
+      "path": ".clauth/profiles/a3/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796386326000,\"seven_day\":{\"utilization\":65.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":50.0,\"resets_at\":\"2026-12-07T00:27:06.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387226
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 2,
+  "stdout": "{\n  \"tenant\": null,\n  \"tenant_state\": null,\n  \"profile\": null,\n  \"tier\": \"Max\",\n  \"config_dir\": null,\n  \"score\": null,\n  \"class\": \"pinned\",\n  \"state\": \"gate-spend-wall\",\n  \"reason\": \"a2's aggregate weekly window is 100% used (resets 2026-12-07T00:27:06Z), at or past CLAUDE_PICK_WEEK_SPENT=100%, and the seat has no spend limit configured (a Max seat) and a spent week is MEASURED to block it outright (2026-09-27)\",\n  \"exit_code\": 2,\n  \"overflow\": false,\n  \"spilled\": false,\n  \"model\": \"claude-fable-5-1\",\n  \"usage\": {\n    \"five_hour\": null,\n    \"weekly\": 100,\n    \"cache_age_s\": 1,\n    \"spend\": \"disabled\",\n    \"model_window\": {\n      \"label\": \"7d fable\",\n      \"utilization\": 50,\n      \"resets_at\": \"2026-12-07T00:27:06Z\",\n      \"state\": \"live\"\n    }\n  },\n  \"resets_at\": {\n    \"five_hour\": null,\n    \"weekly\": \"2026-12-07T00:27:06Z\"\n  },\n  \"machine\": {\n    \"load1\": null,\n    \"ncpu\": null,\n    \"swap_used_pct\": null\n  },\n  \"gate\": {\n    \"model\": \"claude-fable-5-1\",\n    \"effort\": \"high\",\n    \"est_minutes\": 30,\n    \"rate\": 115,\n    \"projected\": null,\n    \"max\": 95,\n    \"cache_age_s\": 1,\n    \"cache_max_age_s\": 600,\n    \"resets_at\": null,\n    \"model_window\": null,\n    \"bills_credits\": null,\n    \"spend\": \"disabled\",\n    \"verdict\": \"refuse\"\n  },\n  \"warnings\": [\n    \"'a2' is exhausted: weekly window 100% used and no spend limit configured\"\n  ],\n  \"notes\": [],\n  \"skipped\": [\n    {\n      \"profile\": \"a2\",\n      \"class\": \"pinned\",\n      \"why\": null,\n      \"five_hour\": null,\n      \"weekly\": 100,\n      \"holders\": 0,\n      \"score\": null\n    }\n  ]\n}\n",
+  "stderr": "claude-pick: 'a2' is exhausted (weekly window 100% used and no spend limit configured) — pinned anyway, as asked\n",
+  "ledger_after": null
+}

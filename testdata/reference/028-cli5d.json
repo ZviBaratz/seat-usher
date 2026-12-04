@@ -1,0 +1,110 @@
+{
+  "name": "028-cli5d",
+  "rows": [
+    {
+      "line": 2066,
+      "name": "a machine ceiling refuses a strict CLI with exit 3"
+    }
+  ],
+  "clock": 1796387179,
+  "arguments": [
+    "--strict",
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_LOAD_MAX": "200",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387178
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10.0}}\n",
+      "modified": 1796387178
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [
+    {
+      "path": "proc",
+      "directory": true
+    },
+    {
+      "path": "proc/loadavg",
+      "content": "24.00 1.00 1.00 1/1 1\n",
+      "modified": 1796387178
+    },
+    {
+      "path": "proc/meminfo",
+      "content": "MemTotal:       1 kB\nSwapTotal: 8000000 kB\nSwapFree:  4000000 kB\n",
+      "modified": 1796387178
+    },
+    {
+      "path": "sys",
+      "directory": true
+    },
+    {
+      "path": "sys/devices",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system/cpu",
+      "directory": true
+    },
+    {
+      "path": "sys/devices/system/cpu/online",
+      "content": "0-7\n",
+      "modified": 1796387178
+    }
+  ],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 3,
+  "stdout": "",
+  "stderr": "claude-pick: refused (backpressure) — clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n",
+  "ledger_after": null
+}

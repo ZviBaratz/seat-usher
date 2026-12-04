@@ -1,0 +1,81 @@
+{
+  "name": "013-cli3",
+  "rows": [
+    {
+      "line": 1943,
+      "name": "--strict on an exhausted pool is exit 2"
+    },
+    {
+      "line": 1944,
+      "name": "...and stderr carries the reason, for --on-failure"
+    },
+    {
+      "line": 1946,
+      "name": "...with nothing on stdout to mistake for a name"
+    }
+  ],
+  "clock": 1796387174,
+  "arguments": [
+    "--strict",
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387174
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":99.0,\"resets_at\":\"2099-01-01T00:00:00.000000+00:00\"}}\n",
+      "modified": 1796387174
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "claude-pick: refused — the account pool exhausted (earliest reset Thu 01 Jan 03:00 XXX, on a1)\n        a1  5h 99% · 7d unknown (resets Thu 01 Jan 03:00 XXX)\n        --profile <p> to override, or retry after Thu 01 Jan 03:00 XXX.\n",
+  "ledger_after": null
+}

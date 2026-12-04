@@ -1,0 +1,64 @@
+{
+  "name": "019-cli4d",
+  "rows": [
+    {
+      "line": 1999,
+      "name": "--explain carries the refusal itself, so no duplicate line"
+    },
+    {
+      "line": 2001,
+      "name": "...and still explains the refusal"
+    }
+  ],
+  "clock": 1796387176,
+  "arguments": [
+    "--dry-run",
+    "--explain"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 5,
+  "stdout": "",
+  "stderr": "claude-pick: dir {{WORK}}\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  refused: no-profiles — no clauth profile has a credential — 'clauth login <name>'\n",
+  "ledger_after": null
+}

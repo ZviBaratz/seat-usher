@@ -1,0 +1,83 @@
+{
+  "name": "051-can3",
+  "rows": [
+    {
+      "line": 2290,
+      "name": "exit 5, no profiles"
+    }
+  ],
+  "clock": 1796387186,
+  "arguments": [
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/live_sessions",
+      "directory": true
+    },
+    {
+      "path": ".clauth/live_sessions/s.json",
+      "content": "{\"current_member\":\"a1\",\"pid\":1,\"canary\":\"{{CANARY}}\"}\n",
+      "modified": 1796387186
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles.toml",
+      "content": "active_profile = \"a1\"\nauth_broken = []\napi_key = \"{{CANARY_VALUE}}\"\n",
+      "modified": 1796387186
+    },
+    {
+      "path": ".clauth/status.json",
+      "content": "{\"active_profile\":\"a1\",\"canary\":\"{{CANARY}}\"}\n",
+      "modified": 1796387186
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs/.pick-ledger",
+      "content": "a1\t1\n{{CANARY}}\n",
+      "modified": 1796387186
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": null,
+  "exit_code": 5,
+  "stdout": "",
+  "stderr": "claude-pick: refused (no-profiles) — no clauth profile has a credential — 'clauth login <name>'\n",
+  "ledger_after": "a1\t1\n{{CANARY}}\n"
+}

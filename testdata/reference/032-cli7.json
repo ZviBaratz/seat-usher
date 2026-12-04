@@ -1,0 +1,73 @@
+{
+  "name": "032-cli7",
+  "rows": [
+    {
+      "line": 2105,
+      "name": "an unmeasured machine reads 'unknown' in the report"
+    }
+  ],
+  "clock": 1796387180,
+  "arguments": [
+    "--dry-run",
+    "--explain"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387180
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"five_hour\":{\"utilization\":10.0}}\n",
+      "modified": 1796387180
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "a1\n",
+  "stderr": "claude-pick: dir {{WORK}}\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             eligible        10 unknown       0     0      9000  \n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  picked:  a1 (eligible, score 9000)\n",
+  "ledger_after": null
+}

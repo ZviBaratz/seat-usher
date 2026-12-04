@@ -1,0 +1,75 @@
+{
+  "name": "154-n5_cli_walled",
+  "rows": [
+    {
+      "line": 3505,
+      "name": "cli: --explain keeps a walled Max seat's own reason in WHY"
+    }
+  ],
+  "clock": 1796387230,
+  "arguments": [
+    "--dir",
+    "{{HOME}}",
+    "--dry-run",
+    "--explain"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387230
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":{\"Max\":20}},\"fetched_at\":1796387230000,\"seven_day\":{\"utilization\":100.0,\"resets_at\":\"2026-12-07T00:27:10.000000+00:00\"},\"weekly_scoped\":[{\"label\":\"7d fable\",\"utilization\":50.0,\"resets_at\":\"2026-12-07T00:27:10.000000+00:00\"}],\"spend\":{\"enabled\":false,\"used\":0.0,\"currency\":\"USD\"}}\n",
+      "modified": 1796387230
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 2,
+  "stdout": "",
+  "stderr": "claude-pick: refused — every account in the account pool is spent for the week (earliest reset Mon 07 Dec 03:27 XXX, on a1)\n        a1  no 5h limit · 7d 100% (resets Mon 07 Dec 03:27 XXX)\n        A seat in this state refuses EVERY model (measured 2026-09-27), so a session would start and fail on its first prompt.\n        Doors: claude-as <profile> · CLAUDE_ACCOUNT_TENANT=<t> claude · CLAUDE_PICK_SPENT_OK=1 claude (start it anyway)\nclaude-pick: dir ~\n  tenant: <none> (none)\n  pool:   <every registered profile>\n  PROFILE        CLASS           5H    7D     AGE  HOLD     SCORE  WHY\n  a1             exhausted     none   100       0     0         -  weekly window 100% used and no spend limit configured\n  machine: load unknown on unknown threads, swap unknown\n  warning: clauth's auth_broken list in ~/.clauth/profiles.toml could not be read — no account is being excluded for quarantine, so a quarantined one may be picked; 'claude-doctor' reports the file's state\n  refused: exhausted — every member of the account pool is spent for the week — a seat in this state refuses every model\n",
+  "ledger_after": null
+}

@@ -15,3 +15,15 @@ const (
 func FakeCredentialCanary() string {
 	return canaryPrefix + strings.Repeat(canaryFiller, canaryFillerRepeats)
 }
+
+// The parts of the second fake secret: a value such as a configuration file holds after `api_key =`.
+const (
+	secretValueFiller  = "fake"
+	secretValueRepeats = 10
+)
+
+// FakeSecretValue is a string shaped like a secret's value and obviously not one. A test plants it
+// beside FakeCredentialCanary, in the files that hold settings.
+func FakeSecretValue() string {
+	return strings.Repeat(secretValueFiller, secretValueRepeats)
+}

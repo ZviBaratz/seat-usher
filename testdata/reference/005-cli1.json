@@ -1,0 +1,93 @@
+{
+  "name": "005-cli1",
+  "rows": [
+    {
+      "line": 1898,
+      "name": "a plain run prints the profile and nothing else"
+    },
+    {
+      "line": 1899,
+      "name": "...with exit 0"
+    },
+    {
+      "line": 1900,
+      "name": "...and stderr stays empty"
+    }
+  ],
+  "clock": 1796387171,
+  "arguments": [
+    "--dry-run"
+  ],
+  "environment": {
+    "CLAUDE_ACCOUNT_DIRS_ROOT": "{{HOME}}/.local/state/claude-account-dirs",
+    "CLAUDE_PICK_PROC_ROOT": "{{MACHINE}}",
+    "HOME": "{{HOME}}",
+    "TZ": "XXX-3"
+  },
+  "files": [
+    {
+      "path": ".clauth",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/a1/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/a1/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":10.0,\"resets_at\":\"2099-01-01T00:00:00.000000+00:00\"},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2",
+      "directory": true
+    },
+    {
+      "path": ".clauth/profiles/b2/credentials.json",
+      "modified": 1796387171
+    },
+    {
+      "path": ".clauth/profiles/b2/usage_cache.json",
+      "content": "{\"plan\":{\"tier\":\"Team\"},\"five_hour\":{\"utilization\":60.0},\"seven_day\":{\"utilization\":40.0}}\n",
+      "modified": 1796387171
+    },
+    {
+      "path": ".local",
+      "directory": true
+    },
+    {
+      "path": ".local/state",
+      "directory": true
+    },
+    {
+      "path": ".local/state/claude-account-dirs",
+      "directory": true
+    }
+  ],
+  "machine": [],
+  "alive_processes": [],
+  "pool_table": {
+    "pools": {},
+    "spill": {},
+    "overflow": {},
+    "routes": [],
+    "path_routes": [],
+    "default": "",
+    "buckets": [],
+    "flat_pool": [],
+    "rates": {}
+  },
+  "builder": "#!/bin/sh\nprintf '%s' \"/fixture/account-dirs/$1\"\n",
+  "exit_code": 0,
+  "stdout": "a1\n",
+  "stderr": "",
+  "ledger_after": null
+}

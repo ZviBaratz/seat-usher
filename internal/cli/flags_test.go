@@ -16,7 +16,7 @@ func TestACommandLineIsReadOptionByOption(t *testing.T) {
 	}
 	want := Invocation{
 		Directory: "/srv/work", Tenant: "t1", IsStrict: true, IsForced: true, WantsJSON: true, WantsExplanation: true,
-		IsDryRun: true, HasGate: true, Model: "m", Effort: "e", EstimatedMinutes: "45",
+		IsDryRun: true, HasGate: true, Model: "m", Effort: "e", EstimatedMinutes: "45", HasEstimatedMinutes: true,
 		Program: "caller", PoolTablePath: "-", BuilderPath: "/bin/builder",
 	}
 	if invocation != want {

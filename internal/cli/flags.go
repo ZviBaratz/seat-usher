@@ -19,8 +19,10 @@ type Invocation struct {
 	HasGate bool
 	// Model and Effort are what the session will launch with.
 	Model, Effort string
-	// EstimatedMinutes is how long the lane is expected to run, as written.
-	EstimatedMinutes string
+	// EstimatedMinutes is how long the lane is expected to run, as written, and
+	// HasEstimatedMinutes whether the caller wrote it: left out, it is the default.
+	EstimatedMinutes    string
+	HasEstimatedMinutes bool
 	// WantsHelp asks for the usage text and nothing else.
 	WantsHelp bool
 
@@ -126,7 +128,7 @@ func Parse(arguments []string, program string) (Invocation, error) {
 			if !isPositiveWholeNumber(value) {
 				return invocation, &UsageError{"--est-minutes needs a positive integer (got '" + value + "')"}
 			}
-			invocation.EstimatedMinutes = value
+			invocation.EstimatedMinutes, invocation.HasEstimatedMinutes = value, true
 		} else if option, isKnown := valueOptionNamed(name); !isKnown {
 			return invocation, &UsageError{"unknown option: " + argument}
 		} else if value == "" {

@@ -53,14 +53,15 @@ The comparison itself is checked. A copy of the code with eight rules broken, on
 the pick, must fail the run, and each broken rule must show in the field it governs. A comparison
 that cannot fail proves nothing, so the check is repeated whenever the comparison changes.
 
-**The gate, side by side.** 189 seat shapes go through the picker's command, pinned to the seat
+**The gate, side by side.** 190 seat shapes go through the picker's command, pinned to the seat
 with `--profile` and gated, and through `admitting.Decide`. They are the fixtures of the picker's own
 gate rows, the odd shapes measured on it since (a utilization below zero, a reset in year 1, a reading
-from the future), and a fixed sample of the cross product of what the gate reads. Each is asked about
-a Fable lane and an Opus lane, and seven of them are asked again under each of 59 settings: the
+from the future), a disabled seat and a quarantined one that are pinned anyway, and a fixed sample of
+the cross product of what the gate reads. Each is asked about a Fable lane and an Opus lane, and
+seven of them are asked again under each of 59 settings: the
 cap, the rate and its table, the age limit, the spent line, the lane's length, and values written
 oddly (padded with zeros, signed, blank, a word). What is compared is the answer's state, reason, exit
-code and seat, and every key of its gate object: 13,447 fields in all, with no difference on 2026-12-04.
+code and seat, and every key of its gate object: 13,481 fields in all, with no difference on 2026-12-04.
 
 Seventeen more picks are ranked and then gated, through the picker's command and through
 `policy.Pick` followed by `ApplyGate`: a seat the ranker admits and the gate refuses, a seat walled
@@ -68,13 +69,14 @@ for the model that never reaches the gate, a seat that bills, a seat with no 5h 
 tier, the least-bad seat, the last resort, and a walled seat picked through `CLAUDE_PICK_SPENT_OK`.
 That is 232 more fields, with no difference.
 
-These comparisons are checked like the others, one rule at a time: fourteen rules of the gate were
+These comparisons are checked like the others, one rule at a time: fifteen rules of the gate were
 each broken in a copy of their own, and every copy failed, in the field its rule governs. The
-fourteen are the projection (one point high), the exemption of a 5h figure of exactly zero, a 5h
+fifteen are the projection (one point high), the exemption of a 5h figure of exactly zero, a 5h
 window that has rolled, which of two tied walls is reported, the fetch stamp a lapse needs, spend
 disabled as a wall, what counts as a measured bill, the aggregate week's name in a reason, a lapsed
 week on a seat with no 5h limit, the blanking of a setting at fault, a window exactly at the spent
-line, the age limit, the seat cleared by a refusal, and the age of the pick's own reading.
+line, the age limit, the seat cleared by a refusal, the age of the pick's own reading, and a quarantined
+seat refused where the picker admits it.
 
 **The score** has its own run: a grid of about 13,600 points under nine settings of its weights, each
 scored by the picker's function and by this code.

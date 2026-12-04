@@ -65,6 +65,9 @@ func writtenSideSeats() []sideSeat {
 			farFutureInstant, reference.ISOAfter(now, sideHourAgo), reference.MillisAgo(now, -86400), reference.SpendAtLimit)
 	})
 	list.seats = append(list.seats, sideSeat{what: "a disabled seat, pinned anyway", cache: fixedCache(plainSeatCache("30", farFutureInstant)), isDisabled: true})
+	// The picker's own table has no row for this one: a pin only warns about a quarantined seat,
+	// and the gate then admits it on its windows.
+	list.seats = append(list.seats, sideSeat{what: "a quarantined seat, pinned anyway", cache: fixedCache(plainSeatCache("5", farFutureInstant)), isQuarantined: true})
 
 	// The `mk_gate_prof` fixtures: a healthy 5h window, and one thing different in each.
 	spend := map[string]string{

@@ -45,7 +45,10 @@ type sideSeat struct {
 	// cacheAgeSeconds is how long before the fixture's moment the cache file was written.
 	cacheAgeSeconds int64
 	isDisabled      bool
-	profile         string
+	// isQuarantined puts the seat on clauth's quarantine list. The fixture's list names one seat,
+	// so one shape may ask for it.
+	isQuarantined bool
+	profile       string
 }
 
 // TestGateAgreesWithTheReferencePicker puts every seat shape through the zsh picker's command, pinned
@@ -96,6 +99,9 @@ func installSideSeats(t *testing.T, home *reference.Home, now int64) []sideSeat 
 		}
 		if seat.isDisabled {
 			home.WriteProfileConfig(t, seat.profile, "disabled = true\n")
+		}
+		if seat.isQuarantined {
+			home.Quarantine(t, seat.profile)
 		}
 	}
 	return seats

@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  workflow_dispatch:  # Allow manual triggering
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Read-only for every job, written here rather than left to the repository's
+# default, so the file says what its token can do. A job that needs more grants
+# it itself.
+permissions:
+  contents: read
+
+# Each action is pinned to a commit, with its release beside it: a tag can be
+# moved, a commit cannot.
+jobs:
+  # What `just check` runs on a developer's machine, by the same recipe:
+  # formatting, vet, staticcheck and every test. The tests include the replay of
+  # the picker's recorded answers. The side-by-side comparisons skip: the picker
+  # is private, and this job does not have it.
+  check:
+    name: just check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      # staticcheck needs a newer Go than the module's floor, so this job runs
+      # on the current stable Go. The floor has a job of its own below.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version: stable
+
+      - name: Set up just
+        uses: extractions/setup-just@53165ef7e734c5c07cb06b3c8e7b647c5aa16db3  # v4
+        with:
+          just-version: '1.25.2'
+
+      # The version is the justfile's pin, read from it and not repeated here.
+      - name: Install staticcheck
+        run: go install "honnef.co/go/tools/cmd/staticcheck@$(just --evaluate staticcheck_version)"
+
+      - name: Run the check
+        run: just check
+
+      # The ledger and its lock are shared between processes, and the tests hold
+      # the lock from a second one.
+      - name: Run the tests under the race detector
+        run: go test -race ./...
+
+  # The module's floor: the Go version that go.mod names. Vet and the tests
+  # only, because staticcheck does not build there.
+  floor:
+    name: Tests on the Go floor
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+
+      - name: Set up the Go version go.mod names
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
+        with:
+          go-version-file: go.mod
+
+      - name: Show the Go version
+        run: go version
+
+      - name: Run go vet
+        run: go vet ./...
+
+      - name: Run the tests
+        run: go test ./...
+
+  # This program's promise is that no credential reaches a stream, a log or a
+  # fixture. The fixtures and the recorded answers are scanned with the rest.
+  gitleaks:
+    name: Secret Scan (gitleaks)
+    runs-on: ubuntu-latest
+    # On a pull request the action lists the PR's commits through the API, which
+    # needs pull-requests: read. Nothing here writes, so the comments the action
+    # would post on a finding are off: a finding fails the job.
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0  # Full history for gitleaks
+
+      # A repository on a personal account needs no GITLEAKS_LICENSE.
+      - name: Run gitleaks
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e  # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_ENABLE_COMMENTS: false

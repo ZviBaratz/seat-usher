@@ -15,6 +15,10 @@ code only a test uses counts as unused. It is installed at the version the justf
 go install honnef.co/go/tools/cmd/staticcheck@$(just --evaluate staticcheck_version)
 ```
 
+CI (`.github/workflows/ci.yml`) runs this recipe on the current stable Go, and then the tests again
+under the race detector. Two more jobs run `go vet` and the tests on the Go version `go.mod` names,
+and scan the whole history for secrets.
+
 ## The side-by-side run
 
 ```sh

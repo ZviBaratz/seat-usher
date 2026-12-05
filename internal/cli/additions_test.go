@@ -459,3 +459,21 @@ func TestAResolutionOfTheWrongShapeIsAnUnusableTable(t *testing.T) {
 		}
 	}
 }
+
+// A caller that resolves no directory at all hands over a resolution that names no tenant. The
+// pick is then the flat pool's, as it is in the picker for a caller that passes no directory, and
+// never the table's default tenant.
+func TestAResolutionThatNamesNoTenantPicksFromTheFlatPool(t *testing.T) {
+	scene := newScene(t)
+	scene.addSeat(t, "a1", "5.0")
+	scene.addSeat(t, "b2", "50.0")
+	scene.stdin = `{"pools":{"t1":"a1"},"default":"t1","flat_pool":["b2"],"resolution":{"tenant":"","state":"","why":""}}`
+	answer := scene.run("--dry-run", "--json", "--pool-table", standardInput)
+	object := decoded(t, answer)
+	if answer.exitCode != 0 || object["profile"] != "b2" || object["tenant"] != nil {
+		t.Errorf("got exit %d, seat %v and tenant %v; want the flat pool's seat b2 and no tenant", answer.exitCode, object["profile"], object["tenant"])
+	}
+	if scene.gitRuns != 0 {
+		t.Errorf("git was asked %d times about a directory the caller chose not to resolve", scene.gitRuns)
+	}
+}

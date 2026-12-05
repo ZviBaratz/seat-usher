@@ -224,6 +224,11 @@ None of these changes an answer the picker gives. Each is something the picker h
   and writes neither the ledger nor the journal. An option that would shape a pick is a usage fault
   beside it, and so is a name that could not be a seat's. It is for the caller that puts a resumed
   session back on the seat it ran on.
+- **`--version`** prints `seat-usher`, then the version the build was made at, and nothing else.
+  That is the release's tag for a build installed at one (`go install …@v0.1.0`), and whatever the
+  Go toolchain recorded for a build from a checkout: a pseudo-version, or `(devel)`. The name is
+  this program's whatever `--program` says. Like `--help`, it ends the reading. It is for a caller
+  that pins a release and checks which one is installed.
 - **`resolution` in the pool table** is the caller's own answer to "which tenant": `{"tenant",
   "state", "why"}`. It is taken as it is, a refusal included, and the directory is then not resolved
   here and git is not asked. It is for a caller that shares its resolver with other tools and must

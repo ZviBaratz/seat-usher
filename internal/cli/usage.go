@@ -61,6 +61,8 @@ var additionsUsage = []string{
 	"                no pick: one JSON object with the ranker's verdict on the",
 	"                seat P as it stands, for M when one is named. Exit 0",
 	"                whatever the verdict",
+	"  --version     print this program's name and the version it was built at,",
+	"                and nothing else",
 	"",
 	"The pool table may carry the caller's own answer to \"which tenant\", as",
 	"\"resolution\": {\"tenant\", \"state\", \"why\"}. It is then taken as it is, and",

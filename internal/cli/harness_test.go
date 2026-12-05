@@ -31,6 +31,8 @@ type scene struct {
 	elapsed func() time.Duration
 	// gitRuns counts how many times a run asked git about a directory.
 	gitRuns int
+	// version is the version the scene's program was built at, or empty for a build with none.
+	version string
 }
 
 // newScene makes an empty fixture whose runs read no real clock, no real load and no real git.
@@ -89,6 +91,7 @@ func (s *scene) run(arguments ...string) ownAnswer {
 		Program:          "seat-usher",
 		IsAlive:          func(string) bool { return false },
 		Elapsed:          s.elapsed,
+		Version:          s.version,
 		Git: func(string, ...string) (string, int) {
 			// No directory of a scene is a repository.
 			s.gitRuns++

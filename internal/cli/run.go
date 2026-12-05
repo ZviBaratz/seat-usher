@@ -51,6 +51,8 @@ type System struct {
 	// Git asks git about a directory, to route it by its remotes. Nil starts the machine's git
 	// with Environment.
 	Git tenants.GitRunner
+	// Version is the version this program was built at, or empty for a build that recorded none.
+	Version string
 }
 
 // Run runs the command once and returns its exit code.
@@ -64,6 +66,10 @@ func Run(arguments []string, system System) int {
 	}
 	if invocation.WantsHelp {
 		say(system.Stdout, usageText(program))
+		return policy.ExitPicked
+	}
+	if invocation.WantsVersion {
+		say(system.Stdout, versionLine(system.Version))
 		return policy.ExitPicked
 	}
 	// A run has one moment. Every age in the answer and the journal's stamp are read off the same

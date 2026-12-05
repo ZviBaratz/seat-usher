@@ -7,6 +7,8 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"regexp"
+	"runtime/debug"
 	"strings"
 	"testing"
 
@@ -19,6 +21,11 @@ const builtProgram = "seat-usher"
 
 // journalBelowHome is where a run keeps its journal by default, under its HOME.
 const journalBelowHome = ".local/state/seat-usher/journal.jsonl"
+
+// versionLinePattern is what `--version` prints: this program's name, then one word for the build.
+// A build from a checkout is stamped with a pseudo-version or with the toolchain's own word for
+// no version, so the test asks only that there is one word.
+var versionLinePattern = regexp.MustCompile(`^seat-usher \S+\n$`)
 
 // buildProgram compiles the command into a temporary directory and returns its path.
 func buildProgram(t *testing.T) string {
@@ -64,6 +71,10 @@ func TestTheBuiltProgramAnswersOnItsOwnStreamsAndExitCode(t *testing.T) {
 	stdout, stderr, exitCode := runProgram(t, program, home, "--help")
 	if want := cli.ContractUsage(builtProgram) + cli.AdditionsUsage(); exitCode != 0 || stdout != want || stderr != "" {
 		t.Errorf("--help: exit %d, standard error %q and:\n%s", exitCode, stderr, stdout)
+	}
+	stdout, stderr, exitCode = runProgram(t, program, home, "--version")
+	if exitCode != 0 || !versionLinePattern.MatchString(stdout) || stderr != "" {
+		t.Errorf("--version: exit %d, standard error %q and %q; want this program's name and its build", exitCode, stderr, stdout)
 	}
 	stdout, stderr, exitCode = runProgram(t, program, home, "--nope")
 	if exitCode != cli.ExitUsage || stdout != "" || !strings.HasPrefix(stderr, builtProgram+": unknown option: --nope\nUsage: "+builtProgram+" ") {
@@ -118,5 +129,25 @@ func TestTheStartDirectoryIsTheShellsRecordWhenItCanNoLongerBeRead(t *testing.T)
 	}
 	if got := startDirectory(removed, noRecord); got != "" {
 		t.Errorf("a directory that was removed, with no record of it: got %q, want none", got)
+	}
+}
+
+func TestTheBuildsVersionIsWhatTheToolchainRecorded(t *testing.T) {
+	const releaseTag = "v0.1.0"
+	recorded := func(version string) func() (*debug.BuildInfo, bool) {
+		return func() (*debug.BuildInfo, bool) {
+			return &debug.BuildInfo{Main: debug.Module{Version: version}}, true
+		}
+	}
+	notRecorded := func() (*debug.BuildInfo, bool) { return nil, false }
+
+	if got := buildVersion(recorded(releaseTag)); got != releaseTag {
+		t.Errorf("a build installed at a release: got %q, want its tag %q", got, releaseTag)
+	}
+	if got := buildVersion(recorded("")); got != "" {
+		t.Errorf("a build whose module has no version: got %q, want none", got)
+	}
+	if got := buildVersion(notRecorded); got != "" {
+		t.Errorf("a build with no build information: got %q, want none", got)
 	}
 }

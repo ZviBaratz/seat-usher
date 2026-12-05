@@ -25,6 +25,8 @@ type Invocation struct {
 	HasEstimatedMinutes bool
 	// WantsHelp asks for the usage text and nothing else.
 	WantsHelp bool
+	// WantsVersion asks which build of this program is answering, and for nothing else.
+	WantsVersion bool
 
 	// Program is the caller's name, for the messages and the report.
 	Program string
@@ -94,6 +96,9 @@ var switches = map[string]func(invocation *Invocation){
 // estimatedMinutesOption is the one option whose value is checked as it is read.
 const estimatedMinutesOption = "--est-minutes"
 
+// versionOption asks which build of this program is answering, and for nothing else.
+const versionOption = "--version"
+
 // Parse reads the command line, option by option, and stops at the first fault.
 //
 // The invocation it returns beside a fault holds what was read before it, the program's name
@@ -109,6 +114,11 @@ func Parse(arguments []string, program string) (Invocation, error) {
 		}
 		if argument == "-h" || argument == "--help" {
 			invocation.WantsHelp = true
+			return invocation, nil
+		}
+		if argument == versionOption {
+			// Like --help, it ends the reading: what follows is not looked at, a fault included.
+			invocation.WantsVersion = true
 			return invocation, nil
 		}
 		if argument == endOfOptions {

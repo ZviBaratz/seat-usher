@@ -5,6 +5,7 @@ package main
 import (
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"time"
 
 	"github.com/ZviBaratz/seat-usher/internal/cli"
@@ -27,6 +28,17 @@ func startDirectory(readWorkingDirectory func() (string, error), lookup func(str
 	return recorded
 }
 
+// buildVersion is the version the Go toolchain recorded for this build: the release's tag when the
+// program was installed at one, and a pseudo-version or the toolchain's own word for none when it
+// was built from a checkout. It is empty for a build that carries no record at all.
+func buildVersion(readBuildInfo func() (*debug.BuildInfo, bool)) string {
+	buildInfo, isRecorded := readBuildInfo()
+	if !isRecorded {
+		return ""
+	}
+	return buildInfo.Main.Version
+}
+
 // main runs the command once on this process's arguments, streams, environment and clock.
 func main() {
 	started := time.Now()
@@ -40,5 +52,6 @@ func main() {
 		WorkingDirectory: workingDirectory,
 		Program:          filepath.Base(os.Args[0]),
 		Elapsed:          func() time.Duration { return time.Since(started) },
+		Version:          buildVersion(debug.ReadBuildInfo),
 	}))
 }

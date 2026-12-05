@@ -393,8 +393,10 @@ func TestWhereTheGateAndTheRankerDifferOnPurpose(t *testing.T) {
 }
 
 // The places where the two must agree. Most were apart once, or wrong together, and were brought
-// together by a measurement, a review or a failure in use; one was never apart. A row here fails
-// when either posture drifts from the other again.
+// together by a measurement, a review or a failure in use; one was never apart. To agree is to
+// give the seat the same name (a wall, usable, unmeasured, room, clear), and not always to do the
+// same with it: a seat both call unmeasured is still ranked, last, and still refused by the gate.
+// A row here fails when either posture drifts from the other's name again.
 func TestWhereTheGateAndTheRankerMustAgree(t *testing.T) {
 	runPostureRows(t, []postureRow{
 		{

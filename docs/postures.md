@@ -51,8 +51,11 @@ them.
 ## Where they must agree
 
 Most of these were apart once, or wrong together, and were brought together by a measurement, a
-review or a failure in use. One was never apart. A difference here is a defect: a gated pick would
-choose a seat and then refuse it.
+review or a failure in use. One was never apart. To agree, here, is to give the seat the same name:
+a wall, usable, unmeasured, room or clear. A difference in that name is a defect, and most of them
+showed as a gated pick that chose a seat and then refused it. Agreeing on the name is not doing the
+same with the seat: one that both call unmeasured is still ranked, last, and still refused by the
+gate, as the table above says of a seat with no reading.
 
 | The seat | Both say | Why |
 | --- | --- | --- |

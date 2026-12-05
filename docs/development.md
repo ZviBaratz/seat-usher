@@ -75,6 +75,13 @@ not reached by any record, because no row of the picker's table routes a directo
 addition; they are pinned by their unit tests and, where the picker is at hand, by the side-by-side
 run.
 
+The two additions made before the first release were checked the same way on 2026-12-05, with 12
+rules broken one at a time: five of `--version` (it reads on past itself, it goes on to a pick, it
+prints the caller's name, a build with no version, the usage text) and seven of the key
+`--json-5h-limit` adds (printed unasked, always false, true for every unmeasured 5h figure, taken
+without `--json`, taken beside `--verdict`, asked for and not printed, printed under another name).
+All 12 copies failed, each in a test that needs no picker.
+
 The posture tables in [postures.md](postures.md) compare nothing with the picker: each row states
 what the ranker and the gate say about one seat. They were checked the same way all the same, with
 19 rules of the two broken one at a time, and each had to fail the row it belongs to. Two of the 19

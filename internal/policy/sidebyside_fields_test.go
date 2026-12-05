@@ -170,8 +170,8 @@ func publishedFieldsInto(fields map[string]string, published Published) {
 		fields["age"] = row.Facts.AgeSeconds.Text()
 		fields["holders"] = strconv.FormatInt(row.Holders, 10)
 		fields["score"] = rankedScore(row)
-		fields["no_5h_limit"] = flag(row.Facts.NoFiveHourLimit)
 	}
+	fields["no_5h_limit"] = flag(published.HasNoFiveHourLimit())
 	facts := published.Facts
 	fields["rw"] = facts.Week.ResetsInSeconds.Text()
 	fields["rw_at"] = facts.Week.ResetsAtEpoch.Text()

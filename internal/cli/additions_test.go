@@ -340,6 +340,7 @@ func TestAVerdictRefusesWhatWouldShapeAPick(t *testing.T) {
 		{[]string{"--verdict", "a1", "--est-minutes", "45"}, shapeFault},
 		{[]string{"--verdict", "a1", "--est-minutes=30"}, shapeFault},
 		{[]string{"--verdict", "a1", "--no-account-dir"}, shapeFault},
+		{[]string{"--verdict", "a1", "--json", "--json-5h-limit"}, shapeFault},
 		{[]string{"--verdict", "a1", "--gate", "--model", "m", "--effort", "e"}, shapeFault},
 	}
 	for _, row := range rows {

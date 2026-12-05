@@ -88,7 +88,7 @@ func Run(arguments []string, system System) int {
 		return policy.ExitNoProfiles
 	}
 
-	answer := report.Answer{Outcome: outcome, Model: invocation.Model}
+	answer := report.Answer{Outcome: outcome, Model: invocation.Model, SaysFiveHourLimit: invocation.WantsFiveHourLimit}
 	if invocation.HasGate {
 		gate := &report.GateAnswer{Effort: invocation.Effort, EstimatedMinutes: invocation.EstimatedMinutes}
 		knobs := tuning.GateFrom(system.Lookup, rates, invocation.Model, invocation.Effort)

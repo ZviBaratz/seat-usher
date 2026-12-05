@@ -128,6 +128,9 @@ instead, each side on its own copy of one fixture, on the whole of both streams:
   and this command picks on it without asking git;
 - the verdict on one named seat, for 13 seats, against the picker's own one-seat verdict, its test
   for a registered seat and the wall it names;
+- the key `--json-5h-limit` adds, for 4 picks, against the variable the picker's function sets for
+  its callers: a plan with no 5h limit, a seat with a 5h window, a seat that was never measured and
+  a pool that is used up. The pick's own comparison holds the same variable on all its fixtures;
 - the tenant resolver over 7 tables and 15 directories, with every reason it gives;
 - the owner parser over 34 remote URLs in every form git accepts and every way one can be wrong;
 - the JSON writer over 43 strings that need escaping or are not UTF-8, against jq itself.
@@ -224,6 +227,15 @@ None of these changes an answer the picker gives. Each is something the picker h
   and writes neither the ledger nor the journal. An option that would shape a pick is a usage fault
   beside it, and so is a name that could not be a seat's. It is for the caller that puts a resumed
   session back on the seat it ran on.
+- **`--json-5h-limit`** adds one key to the JSON object's `usage`, below the 5h figure:
+  `no_five_hour_limit`. It is true when the reading the pick was made on says that the picked
+  seat's plan has no 5h limit, and false otherwise: for a seat with a 5h window, for one that was
+  never measured, for a last-resort seat that no pass looked at, and for a refusal, which names no
+  seat. `usage.five_hour` is null both for such a plan and for a seat that was not measured, and
+  the picker's object cannot tell the two apart. The picker's function tells the shell that called
+  it, in a variable, and the key is that variable. Without the option the object is the contract's,
+  key for key. The option needs `--json`: it is a usage fault without it, and beside `--verdict`.
+  It is for a caller that reads the answer where it used to read the picker's shell variables.
 - **`--version`** prints `seat-usher`, then the version the build was made at, and nothing else.
   That is the release's tag for a build installed at one (`go install …@v0.1.0`), and whatever the
   Go toolchain recorded for a build from a checkout: a pseudo-version, or `(devel)`. The name is

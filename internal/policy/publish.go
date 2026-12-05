@@ -22,6 +22,16 @@ type Published struct {
 	Load reading.Integer
 }
 
+// HasNoFiveHourLimit reports whether the reading the pick was made on says that the seat's plan has
+// no 5h limit.
+//
+// It is the ranking row's flag, like the 5h figure beside it, so that the two cannot disagree. It
+// is false for a last-resort seat that no pass looked at and for a pick that ended on no seat:
+// false is "not established", as it is for a seat that was never measured.
+func (p Published) HasNoFiveHourLimit() bool {
+	return p.Row != nil && p.Row.Facts.NoFiveHourLimit
+}
+
 // GateFacts are the facts the gate decides on for the seat a pick ended on.
 //
 // They come from two places, as everything published does. The 5h figures, the reading's age, the

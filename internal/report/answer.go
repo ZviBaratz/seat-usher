@@ -22,6 +22,9 @@ type Answer struct {
 	ConfigDir string
 	// Gate is the gate's part of the answer, or nil when the caller asked for no gate.
 	Gate *GateAnswer
+	// SaysFiveHourLimit adds a key to the object's usage that the contract's object does not
+	// have: whether the picked seat's plan has no 5h limit.
+	SaysFiveHourLimit bool
 }
 
 // GateAnswer is what the gate was asked and what it decided.
@@ -70,13 +73,7 @@ func answerObject(answer Answer) object {
 		{"overflow", outcome.IsOverflow},
 		{"spilled", outcome.IsSpilled},
 		{"model", textOrNull(answer.Model)},
-		{"usage", object{
-			{"five_hour", usage.fiveHour},
-			{"weekly", usage.weekly},
-			{"cache_age_s", usage.cacheAge},
-			{"spend", usage.spend},
-			{"model_window", modelWindowOf(picked)},
-		}},
+		{"usage", usageObjectOf(answer, usage)},
 		{"resets_at", object{
 			{"five_hour", fiveHourReset},
 			{"weekly", instantOrNull(picked.Facts.Week.ResetsAtEpoch)},
@@ -87,6 +84,29 @@ func answerObject(answer Answer) object {
 		{"notes", stringsOf(outcome.Skipped)},
 		{"skipped", skippedOf(outcome)},
 	}
+}
+
+// noFiveHourLimitKey is the one key of the answer that the contract's object does not have. It is
+// printed only for a caller that asked for it.
+const noFiveHourLimitKey = "no_five_hour_limit"
+
+// usageObjectOf is the answer's usage object: the contract's five keys and, for a caller that
+// asked, whether the picked seat's plan has no 5h limit.
+//
+// The 5h figure is null both for a plan with no 5h limit and for a seat that was not measured.
+// The added key tells the two apart, and sits below the figure it explains.
+func usageObjectOf(answer Answer, usage usageFigures) object {
+	picked := answer.Outcome.Picked
+	usageObject := object{{"five_hour", usage.fiveHour}}
+	if answer.SaysFiveHourLimit {
+		usageObject = append(usageObject, member{noFiveHourLimitKey, picked.HasNoFiveHourLimit()})
+	}
+	return append(usageObject,
+		member{"weekly", usage.weekly},
+		member{"cache_age_s", usage.cacheAge},
+		member{"spend", usage.spend},
+		member{"model_window", modelWindowOf(picked)},
+	)
 }
 
 // usageFigures are the picked seat's usage figures as the answer reports them. The gate's object

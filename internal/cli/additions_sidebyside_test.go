@@ -3,6 +3,7 @@ package cli
 import (
 	"encoding/json"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -135,5 +136,65 @@ func TestACallersResolutionGivesTheReferencePickersAnswer(t *testing.T) {
 	}
 	if comparedCases == 0 {
 		t.Fatalf("no case has a pool table: the comparison would assert nothing")
+	}
+}
+
+// referenceFiveHourLimitSnippet makes the reference picker's pick, as a preview, and prints what a
+// caller of its function reads afterwards: the return code, the seat, and the flag the picker
+// publishes for a plan with no 5h limit.
+func referenceFiveHourLimitSnippet(isStrict bool) string {
+	strict := "0"
+	if isStrict {
+		strict = "1"
+	}
+	return strings.Join([]string{
+		"typeset -g _claude_pick_dry_run=1",
+		"_claude_pick_for_dir '' '' " + strict + " >/dev/null 2>&1",
+		`print -r -- "$?` + sideFieldSeparator + `$REPLY` + sideFieldSeparator + `$_claude_pick_no_5h_limit"`,
+	}, "\n")
+}
+
+// TestTheFiveHourLimitKeyIsTheFlagTheReferencePickerPublishes compares the one key this program's
+// answer adds on request with the variable the picker's function sets for its callers. The
+// picker's own JSON does not carry it, so no comparison of the two commands can.
+func TestTheFiveHourLimitKeyIsTheFlagTheReferencePickerPublishes(t *testing.T) {
+	dotfiles := reference.Dotfiles(t)
+	comparedRows := 0
+	for _, row := range fiveHourLimitRows() {
+		if row.isPinned {
+			// A pin is the command's, and the picker's function publishes nothing for one.
+			continue
+		}
+		comparedRows++
+		t.Run(row.what, func(t *testing.T) {
+			for attempt := 0; attempt < sideClockAttempts; attempt++ {
+				scene := newScene(t)
+				scene.moment = time.Now().Unix()
+				row.build(t, scene)
+				printed := scene.home.RunFunctions(t, dotfiles, referenceFiveHourLimitSnippet(row.isStrict))
+				if printed.NotBefore != printed.NotAfter {
+					continue
+				}
+				scene.moment = printed.NotBefore
+				fields := strings.Split(printed.Stdout, sideFieldSeparator)
+				if len(fields) != 3 {
+					t.Fatalf("the reference picker printed %q, want its return code, its seat and its flag", printed.Stdout)
+				}
+				answer := scene.run(append([]string{"--dry-run", "--json", "--json-5h-limit"}, row.arguments()...)...)
+				object := decoded(t, answer)
+				seat, _ := object["profile"].(string)
+				if strconv.Itoa(answer.exitCode) != fields[0] || seat != fields[1] {
+					t.Errorf("the pick: seat-usher exit %d and seat %q, the reference picker %s and %q", answer.exitCode, seat, fields[0], fields[1])
+				}
+				if hasNoLimit := object["usage"].(map[string]any)[fiveHourLimitKey]; hasNoLimit != (fields[2] == "1") {
+					t.Errorf("usage.%s: seat-usher %v, the reference picker's flag %q", fiveHourLimitKey, hasNoLimit, fields[2])
+				}
+				return
+			}
+			t.Fatalf("no run of the reference picker fitted inside one second in %d tries", sideClockAttempts)
+		})
+	}
+	if comparedRows == 0 {
+		t.Fatalf("no row is compared: the comparison would assert nothing")
 	}
 }

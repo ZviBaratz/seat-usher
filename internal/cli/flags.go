@@ -39,6 +39,9 @@ type Invocation struct {
 	SkipsAccountDirectory bool
 	// VerdictProfile is the one seat the caller wants the ranker's verdict on, or empty for a pick.
 	VerdictProfile string
+	// WantsFiveHourLimit asks the JSON object to say whether the picked seat's plan has no 5h
+	// limit: a key the contract's object does not have.
+	WantsFiveHourLimit bool
 }
 
 // What the parser fills in when the caller does not say.
@@ -90,7 +93,8 @@ var switches = map[string]func(invocation *Invocation){
 	"--dry-run": func(i *Invocation) { i.IsDryRun = true },
 	"--gate":    func(i *Invocation) { i.HasGate = true },
 	// Not part of the contract: see the usage text's additions.
-	"--no-account-dir": func(i *Invocation) { i.SkipsAccountDirectory = true },
+	"--no-account-dir":  func(i *Invocation) { i.SkipsAccountDirectory = true },
+	fiveHourLimitOption: func(i *Invocation) { i.WantsFiveHourLimit = true },
 }
 
 // estimatedMinutesOption is the one option whose value is checked as it is read.
@@ -98,6 +102,12 @@ const estimatedMinutesOption = "--est-minutes"
 
 // versionOption asks which build of this program is answering, and for nothing else.
 const versionOption = "--version"
+
+// fiveHourLimitOption adds one key to the JSON object, and so means nothing without the object.
+const (
+	fiveHourLimitOption      = "--json-5h-limit"
+	fiveHourLimitWithoutJSON = fiveHourLimitOption + " adds a key to the JSON object, so it needs --json"
+)
 
 // Parse reads the command line, option by option, and stops at the first fault.
 //
@@ -156,6 +166,10 @@ func Parse(arguments []string, program string) (Invocation, error) {
 	if fault := verdictFault(invocation); fault != "" {
 		// Reached only by a command line that asks for a verdict, which the contract has none of.
 		return invocation, &UsageError{fault}
+	}
+	if invocation.WantsFiveHourLimit && !invocation.WantsJSON {
+		// An option that would be ignored without a word is refused instead.
+		return invocation, &UsageError{fiveHourLimitWithoutJSON}
 	}
 	return invocation, nil
 }

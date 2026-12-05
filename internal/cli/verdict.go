@@ -43,7 +43,7 @@ func verdictFault(invocation Invocation) string {
 	shapesAPick := invocation.Directory != "" || invocation.Tenant != "" || invocation.Profile != "" ||
 		invocation.IsStrict || invocation.IsForced || invocation.WantsExplanation || invocation.IsDryRun ||
 		invocation.HasGate || invocation.Effort != "" || invocation.HasEstimatedMinutes ||
-		invocation.SkipsAccountDirectory
+		invocation.SkipsAccountDirectory || invocation.WantsFiveHourLimit
 	if shapesAPick {
 		return "--verdict asks about one seat as it stands: only --model may shape the question"
 	}

@@ -12,8 +12,14 @@ reads a credential, and it never writes to clauth's directory.
 
 ## Status
 
-**Not released, and nothing calls it yet.** The command builds and answers as the zsh picker does,
-but the picker is still what runs on its author's machines.
+**First release: `v0.1.0`.** The command answers as the zsh picker does, and the picker is still
+what picks on its author's machines. The next step runs the two side by side on every real pick,
+for a week, before anything is switched over.
+
+```sh
+go install github.com/ZviBaratz/seat-usher/cmd/seat-usher@v0.1.0
+seat-usher --version
+```
 
 seat-usher replaces a seat picker written in zsh, which has run on its author's machines since
 2026-09. The first version is a port to parity: it must answer exactly as that picker does, and any
@@ -26,7 +32,9 @@ rule change comes later as its own change. What exists today:
 | Scoring, pools, spill and the round-robin ledger | done |
 | The gate (admit or refuse a headless lane on a seat) | done |
 | The command line, its JSON and its journal | done |
-| Three additions its callers need before they can switch | done |
+| The additions its callers need before they can switch | done |
+| A first release, and a build that can say which one it is | done |
+| Running beside the zsh picker on every real pick | next |
 | Running in place of the zsh picker | not started |
 
 ```sh
@@ -58,6 +66,7 @@ just check          # formatting, vet, staticcheck, tests
 
 [docs/development.md](docs/development.md) has the rest, including how to run the side-by-side
 comparison under a process cap, how the picker's answers are recorded, and what the journal holds.
+[CHANGELOG.md](CHANGELOG.md) lists what each release changed.
 
 Requires Go 1.25 or newer. The module has no dependencies outside the standard library.
 

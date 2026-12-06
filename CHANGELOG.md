@@ -6,7 +6,7 @@ What each release of seat-usher changed. The format is
 
 ## [Unreleased]
 
-## [0.1.0] - 2026-12-05
+## [0.1.0] - 2026-12-06
 
 The first release. It is a port, to parity, of a seat picker written in zsh: it answers as that
 picker does, and [docs/parity.md](docs/parity.md) lists the few inputs on which it differs on
